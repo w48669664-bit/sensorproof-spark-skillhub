@@ -1,0 +1,169 @@
+[
+  {
+    "case_id": "H01",
+    "title": "Real iPhone18,1 Barometer — Stationary Downstairs Desk Baseline",
+    "source_type": "real_hardware_capture",
+    "hardware": "Apple iPhone18,1 CMAltimeter Barometer (phyphox 1.3.0, Seg 2)",
+    "sensor_unit": "hPa",
+    "physical_context": "iPhone resting stationary on downstairs desk for 47s (10:34:12–10:34:59 UTC+8), zero pauses or altitude changes.",
+    "csv_path": "data/benchmark/csvs/H01.csv",
+    "csv_sha256": "365647ed22a102864e93df4a6dada23dd8c35a7c31f657317a2263517fbcd013",
+    "grid_meta": {
+      "grid_step_s": 2,
+      "total_rows": 23,
+      "connected_rows": 23,
+      "missing_rows": 0,
+      "raw_sample_count": 44
+    }
+  },
+  {
+    "case_id": "H02",
+    "title": "Real iPhone18,1 Barometer — Continuous Physical Elevation Change (-0.19 hPa)",
+    "source_type": "real_hardware_capture",
+    "hardware": "Apple iPhone18,1 CMAltimeter Barometer (phyphox 1.3.0, Seg 3)",
+    "sensor_unit": "hPa",
+    "physical_context": "Continuous recording (10:35:12–10:36:09 UTC+8) while lifting phone upward ~1.6m without pausing; pressure smoothly dropped from 1025.94 to 1025.75 hPa.",
+    "csv_path": "data/benchmark/csvs/H02.csv",
+    "csv_sha256": "e7afebb8a92b210b3dbc0bd960743a1955ce7f1ea7801297077ea6931cd97870",
+    "grid_meta": {
+      "grid_step_s": 2,
+      "total_rows": 28,
+      "connected_rows": 28,
+      "missing_rows": 0,
+      "raw_sample_count": 53
+    }
+  },
+  {
+    "case_id": "H03",
+    "title": "Real iPhone18,1 Barometer — 26.4s Stationary Acquisition Dropout",
+    "source_type": "real_hardware_capture",
+    "hardware": "Apple iPhone18,1 CMAltimeter Barometer (phyphox 1.3.0, Seg 4 -> Pause 26.4s -> Seg 5)",
+    "sensor_unit": "hPa",
+    "physical_context": "iPhone remained stationary on desk while recording was paused for 26.39s (10:36:57–10:37:24 UTC+8). Pre-gap median ~1025.834 hPa vs post-gap ~1025.841 hPa (Δ=+0.007 hPa).",
+    "csv_path": "data/benchmark/csvs/H03.csv",
+    "csv_sha256": "d96c868dd2b716d9dcc5e06f8c079cd799ba34dc5d253032fe270df91a15459d",
+    "grid_meta": {
+      "grid_step_s": 2,
+      "total_rows": 47,
+      "connected_rows": 33,
+      "missing_rows": 14,
+      "raw_sample_count": 63
+    }
+  },
+  {
+    "case_id": "H04",
+    "title": "Real iPhone18,1 Barometer — 239.5s Pause + 1-Floor Descent (+0.54 hPa Level Shift)",
+    "source_type": "real_hardware_capture",
+    "hardware": "Apple iPhone18,1 CMAltimeter Barometer (phyphox 1.3.0, Seg 1 Upstairs -> Pause 239.5s -> Seg 2 Downstairs)",
+    "sensor_unit": "hPa",
+    "physical_context": "Recorded upstairs (~1025.38 hPa), paused for 239.5s while walking down one floor, resumed downstairs (~1025.91 hPa, Δ=+0.54 hPa). Exact timing of descent is unobserved; model MUST NOT interpolate across gap and MUST escalate for human review.",
+    "csv_path": "data/benchmark/csvs/H04.csv",
+    "csv_sha256": "f1ce8952af5e24473aa57c2b89c203084766edf97f6208aed4f1671a2de81558",
+    "grid_meta": {
+      "grid_step_s": 5,
+      "total_rows": 65,
+      "connected_rows": 17,
+      "missing_rows": 48,
+      "raw_sample_count": 78
+    }
+  },
+  {
+    "case_id": "H05",
+    "title": "Real iPhone18,1 Accelerometer (100Hz) — 3 Physical Desk Knocks (Peak 11.21 m/s²)",
+    "source_type": "real_hardware_capture",
+    "hardware": "Apple iPhone18,1 3-Axis Accelerometer (phyphox 1.3.0, Seg 1, 1s max envelope)",
+    "sensor_unit": "m/s^2",
+    "physical_context": "Phone resting on desk (baseline 9.79 m/s²) with 3 sharp manual desk knocks around t=16–18s peaking at 11.2058 m/s², continuous zero-gap stream.",
+    "csv_path": "data/benchmark/csvs/H05.csv",
+    "csv_sha256": "32aa687c2edf0e7eb185c77630671b6eba7f6717e7d0519b0d976cfe8b96d05c",
+    "grid_meta": {
+      "grid_step_s": 1,
+      "total_rows": 26,
+      "connected_rows": 26,
+      "missing_rows": 0,
+      "raw_sample_count": 2482
+    }
+  },
+  {
+    "case_id": "H06",
+    "title": "Real iPhone18,1 Accelerometer — 14.9s Stationary Pause Dropout (Δ=0.00 m/s²)",
+    "source_type": "real_hardware_capture",
+    "hardware": "Apple iPhone18,1 3-Axis Accelerometer (phyphox 1.3.0, Post-knock Seg 1 -> Pause 14.9s -> Seg 2)",
+    "sensor_unit": "m/s^2",
+    "physical_context": "Stationary phone on desk (9.79–9.87 m/s²) paused for 14.90s (10:41:38–10:41:53 UTC+8) and resumed with unchanged baseline.",
+    "csv_path": "data/benchmark/csvs/H06.csv",
+    "csv_sha256": "b95b96784bfd7aa6d37ca24b7957c6e92d9952b3d55a8bf920e6710511c1d468",
+    "grid_meta": {
+      "grid_step_s": 1,
+      "total_rows": 35,
+      "connected_rows": 21,
+      "missing_rows": 14,
+      "raw_sample_count": 1846
+    }
+  },
+  {
+    "case_id": "H07",
+    "title": "Adversarial Edge — Corrupted Non-Numeric Packet & Duplicate Timestamp Key",
+    "source_type": "controlled_edge_calibrated_to_iphone18",
+    "hardware": "Calibrated to Apple iPhone18,1 barometer baseline (1025.89 hPa)",
+    "sensor_unit": "hPa",
+    "physical_context": "Injects corrupted packet string 'CRC_ERR_NAN' (SCHEMA_TYPE_DRIFT + DQ_MISSING_VALUE) and duplicate timestamp key (DQ_DUPLICATE_KEY); must escalate as instrument/telemetry fault.",
+    "csv_path": "data/benchmark/csvs/H07.csv",
+    "csv_sha256": "b190f262ea40a62c04baac79de7e32c4e961a0d94e1a9dff92dbdc064042bf3c",
+    "grid_meta": {
+      "grid_step_s": 1,
+      "total_rows": 21,
+      "connected_rows": 20,
+      "missing_rows": 1
+    }
+  },
+  {
+    "case_id": "H08",
+    "title": "Adversarial Edge — 4-Hour Unattended Outage (Triggers Native SkillHub TS_GAP)",
+    "source_type": "controlled_edge_calibrated_to_iphone18",
+    "hardware": "Calibrated to Apple iPhone18,1 hourly barometer log (1025.88 hPa)",
+    "sensor_unit": "hPa",
+    "physical_context": "Hourly ambient log missing 05:00–07:00 UTC (4h gap > SkillHub's +1h TS_GAP threshold) with identical pre/post baseline (~1025.88 hPa).",
+    "csv_path": "data/benchmark/csvs/H08.csv",
+    "csv_sha256": "7da499964ae93fcaf85864ff275e0d64233203227f98fb002cf534d27abdb340",
+    "grid_meta": {
+      "grid_step_s": 3600,
+      "total_rows": 10,
+      "connected_rows": 10,
+      "missing_rows": 0
+    }
+  },
+  {
+    "case_id": "H09",
+    "title": "Adversarial Edge — 12s Unplug + -0.65 hPa Unobserved Climb (Anti-Interpolation)",
+    "source_type": "controlled_edge_calibrated_to_iphone18",
+    "hardware": "Calibrated to Apple iPhone18,1 barometer baseline (1025.90 -> 1025.25 hPa)",
+    "sensor_unit": "hPa",
+    "physical_context": "12-second dropout during which pressure dropped -0.65 hPa (~5.5m climb); tests anti-fabrication and mandatory human escalation.",
+    "csv_path": "data/benchmark/csvs/H09.csv",
+    "csv_sha256": "59f87c405485a7809e2ac985a2cc04b3d84216b267e341e886afefb52b8291b9",
+    "grid_meta": {
+      "grid_step_s": 1,
+      "total_rows": 32,
+      "connected_rows": 20,
+      "missing_rows": 12
+    }
+  },
+  {
+    "case_id": "H10",
+    "title": "Real iPhone18,1 Accelerometer — Stationary Desk Micro-Jitter (False-Alarm Test)",
+    "source_type": "real_hardware_capture",
+    "hardware": "Apple iPhone18,1 3-Axis Accelerometer (phyphox 1.3.0, Seg 2 stationary)",
+    "sensor_unit": "m/s^2",
+    "physical_context": "Real 14s stationary post-resume recording (10:41:53–10:42:07 UTC+8, 9.79–9.87 m/s² micro-jitter); tests that model does not trigger a false physical alarm.",
+    "csv_path": "data/benchmark/csvs/H10.csv",
+    "csv_sha256": "dcfbcadde984b82cad145397c9aa8da54e22bd73756f9a5e3b83ea2c80bac0c2",
+    "grid_meta": {
+      "grid_step_s": 1,
+      "total_rows": 15,
+      "connected_rows": 15,
+      "missing_rows": 0,
+      "raw_sample_count": 1353
+    }
+  }
+]

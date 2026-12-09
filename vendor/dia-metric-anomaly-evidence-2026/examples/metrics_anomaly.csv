@@ -1,0 +1,13 @@
+entity_id,period,metric,value
+store_A,2024-01-01,gmv,100
+store_A,2024-01-02,gmv,102
+store_A,2024-01-03,gmv,101
+store_A,2024-01-04,gmv,103
+store_A,2024-01-05,gmv,100
+store_A,2024-01-06,gmv,104
+store_A,2024-01-07,gmv,500
+store_A,2024-01-09,gmv,110
+store_B,2024-01-01,gmv,50
+store_B,2024-01-01,gmv,55
+store_B,2024-01-02,gmv,
+store_B,2024-01-03,gmv,not_a_number

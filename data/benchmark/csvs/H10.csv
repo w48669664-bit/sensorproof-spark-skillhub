@@ -1,0 +1,16 @@
+entity_id,period,metric,value
+iphone18_accel_01,2026-12-09T02:41:53Z,accel_abs_ms2,9.7965
+iphone18_accel_01,2026-12-09T02:41:54Z,accel_abs_ms2,9.8048
+iphone18_accel_01,2026-12-09T02:41:55Z,accel_abs_ms2,9.8024
+iphone18_accel_01,2026-12-09T02:41:56Z,accel_abs_ms2,9.8129
+iphone18_accel_01,2026-12-09T02:41:57Z,accel_abs_ms2,9.8151
+iphone18_accel_01,2026-12-09T02:41:58Z,accel_abs_ms2,9.8070
+iphone18_accel_01,2026-12-09T02:41:59Z,accel_abs_ms2,9.8253
+iphone18_accel_01,2026-12-09T02:42:00Z,accel_abs_ms2,9.8070
+iphone18_accel_01,2026-12-09T02:42:01Z,accel_abs_ms2,9.8080
+iphone18_accel_01,2026-12-09T02:42:02Z,accel_abs_ms2,9.8079
+iphone18_accel_01,2026-12-09T02:42:03Z,accel_abs_ms2,9.8682
+iphone18_accel_01,2026-12-09T02:42:04Z,accel_abs_ms2,9.8500
+iphone18_accel_01,2026-12-09T02:42:05Z,accel_abs_ms2,9.8147
+iphone18_accel_01,2026-12-09T02:42:06Z,accel_abs_ms2,9.8059
+iphone18_accel_01,2026-12-09T02:42:07Z,accel_abs_ms2,9.8088

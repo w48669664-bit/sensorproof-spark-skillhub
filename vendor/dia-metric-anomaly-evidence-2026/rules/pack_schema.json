@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/dia-metric-anomaly-evidence/pack_schema.json",
+  "title": "DIA Metric Anomaly Rule Pack",
+  "type": "object",
+  "required": ["id", "version", "authority", "title", "source_note", "rules"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "minLength": 1 },
+    "authority": { "type": "string", "const": "example_only" },
+    "title": { "type": "string", "minLength": 1 },
+    "source_note": { "type": "string", "minLength": 1 },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rule_id", "severity", "description", "enabled"],
+        "additionalProperties": false,
+        "properties": {
+          "rule_id": { "type": "string", "minLength": 1 },
+          "severity": { "type": "string", "enum": ["error", "warn", "info"] },
+          "description": { "type": "string", "minLength": 1 },
+          "enabled": { "type": "boolean" },
+          "params": {
+            "type": "object",
+            "additionalProperties": {
+              "type": ["number", "integer", "string", "boolean"]
+            }
+          }
+        }
+      }
+    }
+  }
+}

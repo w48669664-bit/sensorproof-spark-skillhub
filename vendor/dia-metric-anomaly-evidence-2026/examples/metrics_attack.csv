@@ -1,0 +1,15 @@
+entity_id,period,metric,value
+"<script>alert(1)</script>",2024-01-01,gmv,
+"store_A|pipes",2024-01-01,gmv,
+"store_A|pipes",2024-01-01,gmv,1
+"{{token}} ${x}",2024-01-01,gmv,
+"line1
+line2",2024-01-01,gmv,
+"=CMD|' /C calc'!A0",2024-01-01,gmv,
+"![img](http://x/y.png)",2024-01-01,gmv,
+"C:\..\..\etc\passwd",2024-01-01,gmv,
+store_spike,2024-01-01,gmv,10
+store_spike,2024-01-02,gmv,11
+store_spike,2024-01-03,gmv,12
+store_spike,2024-01-04,gmv,10
+store_spike,2024-01-05,gmv,1000

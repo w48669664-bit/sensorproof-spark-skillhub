@@ -1,0 +1,63 @@
+id: example_default
+version: "0.1.0"
+authority: example_only
+title: 指标异常示例规则包
+source_note: >
+  仅供初步演示的检测阈值。
+  不是生产数据质量策略或因果模型。
+rules:
+  - rule_id: DQ_MISSING_VALUE
+    severity: error
+    description: 缺失、非数值或非有限指标值
+    enabled: true
+    params: {}
+  - rule_id: DQ_DUPLICATE_KEY
+    severity: error
+    description: entity/period/metric 组合键重复
+    enabled: true
+    params: {}
+  - rule_id: DQ_INVALID_PERIOD
+    severity: error
+    description: period 无法解析为日期时间
+    enabled: true
+    params: {}
+  - rule_id: TS_GAP
+    severity: warn
+    description: 时间序列覆盖缺口
+    enabled: true
+    params: {}
+  - rule_id: STAT_ZSCORE
+    severity: warn
+    description: entity+metric 组内总体 z-score 异常值
+    enabled: true
+    params:
+      threshold: 3.0
+  - rule_id: STAT_IQR
+    severity: warn
+    description: entity+metric 组内 IQR 围栏异常值
+    enabled: true
+    params:
+      k: 1.5
+  - rule_id: STAT_MOM_SPIKE
+    severity: warn
+    description: 环比相对变化突增
+    enabled: true
+    params:
+      ratio_threshold: 0.5
+  - rule_id: STAT_ROLLING_MUTATION
+    severity: warn
+    description: 滚动窗口 z-score 突变
+    enabled: true
+    params:
+      window: 3
+      z_threshold: 3.0
+  - rule_id: SCHEMA_TYPE_DRIFT
+    severity: warn
+    description: value 列混有有效与无效数值
+    enabled: true
+    params: {}
+  - rule_id: SCHEMA_COLUMN_DRIFT
+    severity: error
+    description: 预期列与实际列集合漂移
+    enabled: true
+    params: {}
