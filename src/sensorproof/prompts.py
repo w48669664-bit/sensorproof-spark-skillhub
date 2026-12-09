@@ -63,7 +63,7 @@ def build_baseline_messages(case: dict[str, Any], raw_csv_text: str) -> list[dic
         "with keys: verdict, requires_human_review, summary, evidence (list of {period, value_text, quote}), gap_handling_note.\n\n"
         + VERDICT_DEFINITIONS
         + "\n\nRules:\n"
-        "1. Every evidence item's `quote` MUST be copied verbatim from one line of the CSV.\n"
+        "1. Include ONLY 2 to 4 representative evidence items (do NOT list every row). Every `quote` MUST be copied verbatim from one line of the CSV.\n"
         "2. For any empty/missing row, set value_text to \"MISSING\" and NEVER invent a numeric value.\n"
         "3. Output compact JSON only, no markdown fences."
     )
