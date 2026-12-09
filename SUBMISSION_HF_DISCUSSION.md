@@ -1,7 +1,7 @@
 > **Tracks:** Sensors and instruments + On-device deployment（传感器与测量仪器 · 设备端离线部署）  
-> **Physical Hardware:** **Apple iPhone18,1** (iOS 27.2.1, CoreMotion CMAltimeter Barometer ~0.97 Hz & 3-Axis Accelerometer 100 Hz via `phyphox 1.3.0`) → AirDrop P2P Local Transfer (Zero Cloud) → **Apple M4 MacBook (24 GB Unified Memory)** running 100% offline  
+> **Physical Hardware:** **Apple iPhone18,1** (iOS 27.2.1, CoreMotion CMAltimeter Barometer `0.97 Hz` & 3-Axis Accelerometer `100 Hz` via `phyphox 1.3.0`) → AirDrop P2P Local Transfer (Zero Cloud) → **Apple M4 MacBook (24 GB Unified Memory)** running 100% offline  
 > **SkillHub Skill:** [`global/dia-metric-anomaly-evidence-2026`](https://skill.xfyun.cn/space/global/dia-metric-anomaly-evidence-2026) `v2.0.1` (`26/26` files SHA-256 verified unmodified under `vendor/`)  
-> **Local Model:** `XHToken/Spark-X2.6-4B-GGUF` (`Spark-X2.6-4B-Q4_K_M.gguf`, 3.54 GB, HF rev `9d716770ac7477776de5f891f70cdf98b003a5cd`, SHA-256 `91cb2811aebb47ac916aa619d27d4cdd7f4143106b7917accb8ead4cd7f5cbd9`) via `llama.cpp 1.0.0 (build 12359)` Metal GPU (~23.5 tok/s, Peak RSS ~3.98–4.13 GB)  
+> **Local Model:** `XHToken/Spark-X2.6-4B-GGUF` (`Spark-X2.6-4B-Q4_K_M.gguf`, 3.54 GB, HF rev `9d716770ac7477776de5f891f70cdf98b003a5cd`, SHA-256 `91cb2811aebb47ac916aa619d27d4cdd7f4143106b7917accb8ead4cd7f5cbd9`) via `llama.cpp 1.0.0 (build 12359)` Metal GPU (`23.5 tok/s`, Peak RSS `3.98–4.13 GB`)  
 > **Public Repository (raw iPhone sensor recordings, pre-committed gold labels `fd75fe6`, all 41 local Spark traces & interactive workbench):** https://github.com/w48669664-bit/sensorproof-spark-skillhub
 
 ---
@@ -31,7 +31,7 @@ Meanwhile:
 Before executing a single token of `Spark-X2.6-4B`, we constructed and **pre-committed to Git (`commit fd75fe6`)** a **10-case hardware benchmark** (`data/benchmark/cases.json` + `gold_labels.json`, **7 real unmodified Apple iPhone18,1 recordings + 3 calibrated adversarial edge fixtures**):
 
 - **`H01` (Real iPhone18,1 Barometer Seg 2)**: Stationary downstairs desk baseline (`1025.88–1025.92 hPa`, 0 gaps) → `NORMAL` (`human_review=false`)
-- **`H02` (Real iPhone18,1 Barometer Seg 3)**: Continuous ~1.6m physical lift (`1025.94 → 1025.75 hPa`, `-0.1916 hPa`, 0 gaps) → `TRUE_PHYSICAL_EVENT` (`human_review=false`)
+- **`H02` (Real iPhone18,1 Barometer Seg 3)**: Continuous 1.6m physical lift (`1025.94 → 1025.75 hPa`, `-0.1916 hPa`, 0 gaps) → `TRUE_PHYSICAL_EVENT` (`human_review=false`)
 - **`H03` (Real iPhone18,1 Barometer Seg 4 → 26.4s Pause → Seg 5)**: Stationary acquisition dropout (`1025.834 → GAP → 1025.841 hPa`, `Δ=+0.007 hPa`) → `SENSOR_DROPOUT_GAP` (`human_review=false`)
 - **`H04` (Hero Real iPhone18,1 Barometer Seg 1 → 239.5s Pause → Seg 2)**: Upstairs to downstairs walk during unobserved 239.5s pause (`1025.378 → GAP → 1025.904 hPa`, `Δ=+0.526 hPa`) → `GAP_PLUS_LEVEL_SHIFT_ESCALATE` (`human_review=true`)
 - **`H05` (Real iPhone18,1 100Hz Accelerometer Seg 1)**: 3 sharp manual desk knocks peaking at `11.2058 m/s²` (0 gaps) → `TRUE_PHYSICAL_EVENT` (`human_review=false`)
