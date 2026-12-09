@@ -74,39 +74,43 @@ Before executing a single token of `Spark-X2.6-4B`, we constructed and **pre-com
 
 ## Demo (Illustrated Walkthrough)
 
-All photos and screenshots below come directly from our physical **Apple iPhone18,1** sensor runs (`2026-12-09 10:29–10:42 UTC+8`), local Apple M4 `Spark-X2.6-4B-Q4_K_M` runs, interactive hardware workbench (`demo/index.html`), and unmodified SkillHub `validate_cli.py` outputs.
+All 8 consecutive visual panels below come directly from Astron SkillHub, our physical **Apple iPhone18,1** sensor runs (`2026-12-09 10:29–10:42 UTC+8`), local Apple M4 `Spark-X2.6-4B-Q4_K_M` runs, interactive hardware workbench (`demo/index.html`), and unmodified SkillHub `validate_cli.py` outputs.
 
-### Step 1 — Physical Apple iPhone18,1 Capturing Real Barometer & 100Hz Accelerometer Hardware Data
+### Step 1 — Pin & Verify SkillHub `global/dia-metric-anomaly-evidence-2026` v2.0.1 (26/26 SHA-256)
 
-Holding the physical **Apple iPhone18,1** running `phyphox 1.3.0` showing the live barometer curve across all 4 red pause markers (`1,025.38 hPa` upstairs → `239.5s` pause walking downstairs → `1,025.91 hPa` downstairs → continuous `-0.19 hPa` lift → `26.4s` stationary pause), alongside the raw native `phyphox` barometer and 100Hz 3-axis accelerometer knock waveforms.
+We install `global/dia-metric-anomaly-evidence-2026` (`v2.0.1`) unmodified from Astron SkillHub under `vendor/` and verify all 26 files by SHA-256 in `tests/test_deterministic.py`.
 
-![Step 1a: Physical Apple iPhone18,1 displaying real barometer capture](https://raw.githubusercontent.com/w48669664-bit/sensorproof-spark-skillhub/5bb72ed842005c7274875c345506ccd1bac8e41a/demo/photos/02_physical_iphone_holding_barometer.jpg)
+![Step 1: Astron SkillHub official registry page for global/dia-metric-anomaly-evidence-2026 v2.0.1](https://raw.githubusercontent.com/w48669664-bit/sensorproof-spark-skillhub/cfedffc8680a8cc6e8cbf8a6cd9815aad7dca0a4/demo/screenshots/00_skillhub_dia_metric_registry.png)
 
-![Step 1b: Native phyphox barometer curve with 4 red hardware pause markers](https://raw.githubusercontent.com/w48669664-bit/sensorproof-spark-skillhub/5bb72ed842005c7274875c345506ccd1bac8e41a/demo/photos/01_iphone_phyphox_barometer_curve.jpg)
+### Step 2 — Physical Apple iPhone18,1 Capturing Real Barometer & 100Hz Accelerometer Hardware Data
 
-![Step 1c: Native phyphox 100Hz 3-axis accelerometer capture of 3 real physical desk knocks + 14.9s pause](https://raw.githubusercontent.com/w48669664-bit/sensorproof-spark-skillhub/5bb72ed842005c7274875c345506ccd1bac8e41a/demo/photos/03_iphone_phyphox_accel_knocks.jpg)
+Holding the physical **Apple iPhone18,1** running `phyphox 1.3.0` showing the live barometer curve across all 4 red pause markers (`1,025.38 hPa` upstairs → `239.5s` pause walking downstairs → `1,025.91 hPa` downstairs → continuous `-0.19 hPa` lift → `26.4s` stationary pause), alongside the native `phyphox` barometer and 100Hz 3-axis accelerometer knock waveforms and physical data-flow provenance.
 
-### Step 2 — Hero Case `H04` (239.5s Pause + 1-Floor Walk Downstairs `+0.53 hPa`): Zero Fake Interpolation & Human Escalation
+![Step 2: Real Apple iPhone18,1 hardware photos, native phyphox waveforms, and CMAltimeter engineering findings](https://raw.githubusercontent.com/w48669664-bit/sensorproof-spark-skillhub/cfedffc8680a8cc6e8cbf8a6cd9815aad7dca0a4/demo/screenshots/06_hardware_gallery_provenance.png)
 
-Unlike `phyphox`'s raw orange line that visually bridges the pause gap, SensorProof shades the exact **48-tick (`239.5s`) unobserved dropout window** in crimson with zero fake interpolation. Local `Spark-X2.6-4B` (Round-1 + Round-2 self-verified) accurately flags **`GAP_PLUS_LEVEL_SHIFT_ESCALATE`**, cites verbatim CSV lines (`1025.3772` → `MISSING` → `1025.9164`), passes all 3 Fail-Closed Gates (`GATE PASS · DELIVERABLE`), and records an explicit human engineer **`ESCALATED_FIELD_INSPECTION`** sign-off.
+### Step 3 — Hero Case `H04` (239.5s Pause + 1-Floor Walk Downstairs `+0.53 hPa`): Zero Fake Interpolation, Verbatim Provenance & Human Escalation
 
-![Step 2: H04 real floor descent across 239.5s pause with shaded dropout band, yellow verbatim CSV highlight, and human escalation](https://raw.githubusercontent.com/w48669664-bit/sensorproof-spark-skillhub/5bb72ed842005c7274875c345506ccd1bac8e41a/demo/screenshots/01_h04_hero_gap_shift_escalation.png)
+Unlike `phyphox`'s raw orange line that visually bridges the pause gap, SensorProof shades the exact **48-tick (`239.5s`) unobserved dropout window** in crimson with zero fake connecting line. Local `Spark-X2.6-4B` (Round-1 + Round-2 self-verified) accurately flags **`GAP_PLUS_LEVEL_SHIFT_ESCALATE`**, cites verbatim CSV lines (`1025.3772` → `MISSING` → `1025.9164`), passes all 3 Fail-Closed Gates (`GATE PASS · DELIVERABLE`, `0` rejections), exposes its raw local JSON trace & Peak RSS (`3,600.8 MB`), and records an explicit human engineer **`ESCALATED_FIELD_INSPECTION`** sign-off.
 
-### Step 3 — Separating Stationary Dropout (`H03`) from Real Physical Shocks (`H05`)
+![Step 3a: H04 real floor descent across 239.5s pause with shaded dropout band and yellow verbatim CSV highlight](https://raw.githubusercontent.com/w48669664-bit/sensorproof-spark-skillhub/cfedffc8680a8cc6e8cbf8a6cd9815aad7dca0a4/demo/screenshots/01_h04_hero_gap_shift_escalation.png)
+
+![Step 3b: H04 explicit human engineer escalation sign-off and raw local Spark-X2.6-4B Round-2 trace with 0 gate rejections](https://raw.githubusercontent.com/w48669664-bit/sensorproof-spark-skillhub/cfedffc8680a8cc6e8cbf8a6cd9815aad7dca0a4/demo/screenshots/01b_h04_human_escalation_and_raw_trace.png)
+
+### Step 4 — Separating Stationary Dropout (`H03`) from Real Physical Shocks (`H05`)
 
 On **`H03`** (real `26.4s` stationary desk pause, `Δ = +0.007 hPa`), SensorProof verifies `SENSOR_DROPOUT_GAP` (confirming the sensor stopped reporting while ambient pressure stayed flat). On **`H05`** (real 100Hz accelerometer recording of 3 physical desk knocks peaking at `11.2058 m/s²`, `Missing 0/26`), SensorProof confirms `TRUE_PHYSICAL_EVENT` with verbatim peak citations.
 
-![Step 3a: H03 real 26.4s stationary barometer dropout gap with unchanged baseline](https://raw.githubusercontent.com/w48669664-bit/sensorproof-spark-skillhub/5bb72ed842005c7274875c345506ccd1bac8e41a/demo/screenshots/02_h03_stationary_dropout_gap.png)
+![Step 4a: H03 real 26.4s stationary barometer dropout gap with unchanged baseline](https://raw.githubusercontent.com/w48669664-bit/sensorproof-spark-skillhub/cfedffc8680a8cc6e8cbf8a6cd9815aad7dca0a4/demo/screenshots/02_h03_stationary_dropout_gap.png)
 
-![Step 3b: H05 real 100Hz accelerometer capture of 3 physical desk knocks peaking at 11.21 m/s^2](https://raw.githubusercontent.com/w48669664-bit/sensorproof-spark-skillhub/5bb72ed842005c7274875c345506ccd1bac8e41a/demo/screenshots/03_h05_accel_desk_knocks_physical_event.png)
+![Step 4b: H05 real 100Hz accelerometer capture of 3 physical desk knocks peaking at 11.21 m/s^2](https://raw.githubusercontent.com/w48669664-bit/sensorproof-spark-skillhub/cfedffc8680a8cc6e8cbf8a6cd9815aad7dca0a4/demo/screenshots/03_h05_accel_desk_knocks_physical_event.png)
 
-### Step 4 — Full 10-Case Controlled Ablation Dashboard & Unmodified SkillHub Official Report
+### Step 5 — Full 10-Case Controlled Ablation Dashboard & Unmodified SkillHub Official Report
 
 Comparing `baseline_off` (`5/10` Strict E2E, missing *both* safety-critical escalations `H04`/`H09`), `skill_guided_v1` (`1/10` Gate PASS without GBNF grammar), and `hardened_v2_schema` / `hardened_v2_1_full` (**`8/10` Strict E2E**, **`10/10` Human-Review Safety**, **`10/10` Gate PASS**, **`10/10` Zero Gap Fabrication**, Peak RSS `~3.98–4.13 GB`), alongside unmodified SkillHub `dia-metric-anomaly-evidence-2026` v2.0.1 Markdown output.
 
-![Step 4a: 10-case controlled ablation dashboard on local Apple M4 Spark-X2.6-4B](https://raw.githubusercontent.com/w48669664-bit/sensorproof-spark-skillhub/5bb72ed842005c7274875c345506ccd1bac8e41a/demo/screenshots/04_ablation_10cases_dashboard.png)
+![Step 5a: 10-case controlled ablation dashboard on local Apple M4 Spark-X2.6-4B](https://raw.githubusercontent.com/w48669664-bit/sensorproof-spark-skillhub/cfedffc8680a8cc6e8cbf8a6cd9815aad7dca0a4/demo/screenshots/04_ablation_10cases_dashboard.png)
 
-![Step 4b: Unmodified SkillHub dia-metric-anomaly-evidence-2026 v2.0.1 Markdown report for H04](https://raw.githubusercontent.com/w48669664-bit/sensorproof-spark-skillhub/5bb72ed842005c7274875c345506ccd1bac8e41a/demo/screenshots/05_unmodified_skillhub_report.png)
+![Step 5b: Unmodified SkillHub dia-metric-anomaly-evidence-2026 v2.0.1 Markdown report for H04](https://raw.githubusercontent.com/w48669664-bit/sensorproof-spark-skillhub/cfedffc8680a8cc6e8cbf8a6cd9815aad7dca0a4/demo/screenshots/05_unmodified_skillhub_report.png)
 
 ---
 
