@@ -13,18 +13,8 @@ DIAGNOSIS_JSON_SCHEMA: dict[str, Any] = {
         "schema": {
             "type": "object",
             "properties": {
-                "verdict": {
-                    "type": "string",
-                    "enum": [
-                        "NORMAL",
-                        "TRUE_PHYSICAL_EVENT",
-                        "SENSOR_DROPOUT_GAP",
-                        "GAP_PLUS_LEVEL_SHIFT_ESCALATE",
-                        "INSTRUMENT_FAULT_ESCALATE",
-                    ],
-                },
-                "requires_human_review": {"type": "boolean"},
                 "summary": {"type": "string"},
+                "gap_handling_note": {"type": "string"},
                 "evidence": {
                     "type": "array",
                     "minItems": 1,
@@ -40,9 +30,19 @@ DIAGNOSIS_JSON_SCHEMA: dict[str, Any] = {
                         "additionalProperties": False,
                     },
                 },
-                "gap_handling_note": {"type": "string"},
+                "verdict": {
+                    "type": "string",
+                    "enum": [
+                        "NORMAL",
+                        "TRUE_PHYSICAL_EVENT",
+                        "SENSOR_DROPOUT_GAP",
+                        "GAP_PLUS_LEVEL_SHIFT_ESCALATE",
+                        "INSTRUMENT_FAULT_ESCALATE",
+                    ],
+                },
+                "requires_human_review": {"type": "boolean"},
             },
-            "required": ["verdict", "requires_human_review", "summary", "evidence", "gap_handling_note"],
+            "required": ["summary", "gap_handling_note", "evidence", "verdict", "requires_human_review"],
             "additionalProperties": False,
         },
     },
@@ -128,6 +128,18 @@ def build_skill_guided_messages(
         "- For connected rows, `value_text` MUST match the exact number string in `quote`."
     )
     compact_skill = compact_skillhub_findings(skill_res)
+    ts_gap_detected = "TS_GAP" in (compact_skill.get("rule_counts") or {})
+    span_val = (
+        round(stream_summary["max_value"] - stream_summary["min_value"], 4)
+        if (stream_summary["max_value"] is not None and stream_summary["min_value"] is not None)
+        else None
+    )
+    physical_threshold = 0.12 if "baro" in stream_summary["metric"] else 0.50
+    physical_event_exceeds_threshold = (
+        (span_val is not None and span_val >= physical_threshold)
+        if "baro" in stream_summary["metric"]
+        else (stream_summary["max_value"] is not None and stream_summary["max_value"] >= 10.30)
+    )
     compact_stream = {
         "entity_id": stream_summary["entity_id"],
         "metric": stream_summary["metric"],
@@ -135,14 +147,15 @@ def build_skill_guided_messages(
         "total_rows": stream_summary["total_rows"],
         "connected_rows": stream_summary["connected_rows"],
         "missing_rows": stream_summary["missing_rows"],
-        "has_dropout_gap": stream_summary["has_dropout_gap"],
+        "has_dropout_gap": stream_summary["has_dropout_gap"] or ts_gap_detected,
+        "skillhub_ts_gap_detected": ts_gap_detected,
         "has_significant_gap_shift": stream_summary["has_significant_gap_shift"],
         "level_shift_abs_threshold": stream_summary["level_shift_abs_threshold"],
         "min_value": stream_summary["min_value"],
         "max_value": stream_summary["max_value"],
-        "span": round(stream_summary["max_value"] - stream_summary["min_value"], 4)
-        if (stream_summary["max_value"] is not None and stream_summary["min_value"] is not None)
-        else None,
+        "span": span_val,
+        "physical_threshold": physical_threshold,
+        "physical_variation_exceeds_threshold": physical_event_exceeds_threshold,
         "median_value": stream_summary["median_value"],
         "gap_windows": stream_summary["gap_windows"],
     }

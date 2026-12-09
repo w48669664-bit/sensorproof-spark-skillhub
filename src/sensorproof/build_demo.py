@@ -28,7 +28,7 @@ def collect_demo_payload() -> dict[str, Any]:
     cases = json.loads((BENCH_DIR / "cases.json").read_text(encoding="utf-8"))
     gold = json.loads((BENCH_DIR / "gold_labels.json").read_text(encoding="utf-8"))
 
-    run_names = ["baseline_off", "skill_guided_v1", "hardened_v2_schema"]
+    run_names = ["baseline_off", "skill_guided_v1", "hardened_v2_schema", "hardened_v2_1_full"]
     summaries: dict[str, Any] = {}
     traces_by_run: dict[str, dict[str, Any]] = {}
 
@@ -50,9 +50,9 @@ def collect_demo_payload() -> dict[str, Any]:
         csv_path = REPO_ROOT / c["csv_path"]
         raw_csv_lines = csv_path.read_text(encoding="utf-8").splitlines()
         skill_res = run_skillhub_validate(csv_path, DEFAULT_RULE_PACK_ID)
-        # Prefer hardened_v2_schema trace, fall back to skill_guided_v1 or baseline_off
         primary_trace = (
-            traces_by_run.get("hardened_v2_schema", {}).get(cid)
+            traces_by_run.get("hardened_v2_1_full", {}).get(cid)
+            or traces_by_run.get("hardened_v2_schema", {}).get(cid)
             or traces_by_run.get("skill_guided_v1", {}).get(cid)
             or traces_by_run.get("baseline_off", {}).get(cid)
         )
@@ -71,6 +71,7 @@ def collect_demo_payload() -> dict[str, Any]:
                 "baseline_trace": traces_by_run.get("baseline_off", {}).get(cid),
                 "v1_trace": traces_by_run.get("skill_guided_v1", {}).get(cid),
                 "v2_trace": traces_by_run.get("hardened_v2_schema", {}).get(cid),
+                "v2_1_trace": traces_by_run.get("hardened_v2_1_full", {}).get(cid),
             }
         )
 
@@ -412,7 +413,8 @@ function renderAblation(){
   const sBase = DATA.summaries.baseline_off;
   const sV1 = DATA.summaries.skill_guided_v1;
   const sV2 = DATA.summaries.hardened_v2_schema;
-  const best = sV2 || sV1 || sBase;
+  const sV21 = DATA.summaries.hardened_v2_1_full;
+  const best = sV21 || sV2 || sV1 || sBase;
   document.getElementById("ablation-kpis").innerHTML = best ? `
     <div class="kpi"><div class="k">Strict End-to-End Pass</div><div class="v" style="color:var(--green)">${best.strict_end_to_end_pass_count}/${best.total_cases}</div><div class="s">Baseline: ${sBase?.strict_end_to_end_pass_count ?? '—'}/${sBase?.total_cases ?? 10}</div></div>
     <div class="kpi"><div class="k">Verdict Accuracy</div><div class="v" style="color:var(--blue)">${Math.round(best.verdict_accuracy*100)}%</div><div class="s">${best.verdict_correct_count}/${best.total_cases} (Baseline ${sBase ? Math.round(sBase.verdict_accuracy*100)+'%' : '—'})</div></div>
@@ -423,7 +425,8 @@ function renderAblation(){
   const rows = [
     ["baseline_off (Fair Generic Prompt, No SkillHub)", sBase],
     ["skill_guided_v1 (SkillHub + Gap Telemetry, Plain JSON)", sV1],
-    ["hardened_v2_schema (SkillHub + GBNF JSON Schema + Phase C)", sV2],
+    ["hardened_v2_schema (SkillHub + GBNF Schema + Phase C)", sV2],
+    ["hardened_v2_1_full (v2.1 Reason-Before-Verdict + TS_GAP Sync)", sV21],
   ].filter(x => x[1]).map(([name, s]) => `<tr>
     <td><strong>${esc(name)}</strong></td>
     <td class="r">${s.verdict_correct_count}/${s.total_cases} (${Math.round(s.verdict_accuracy*100)}%)</td>
@@ -449,18 +452,19 @@ function renderAblation(){
     <tbody>${rows}${thinkRow}</tbody></table>`;
 
   const perRows = DATA.cases.map(c => {
-    const b = c.baseline_trace, v1 = c.v1_trace, v2 = c.v2_trace;
+    const b = c.baseline_trace, v1 = c.v1_trace, v2 = c.v2_trace, v21 = c.v2_1_trace;
     const fmt = t => !t ? "—" : `${t.verdict_correct && t.gate_passed ? '✅' : '❌'} ${t.pred_verdict || 'PARSE_ERR'}${t.gate_passed ? '' : ' [BLOCKED]'}`;
     return `<tr>
       <td><strong>${c.case_id}</strong> (${c.source_type==='real_hardware_capture'?'REAL':'EDGE'})</td>
       <td><code>${c.gold.verdict}</code></td>
       <td>${esc(fmt(b))}</td>
       <td>${esc(fmt(v1))}</td>
-      <td><strong>${esc(fmt(v2))}</strong></td>
+      <td>${esc(fmt(v2))}</td>
+      <td><strong>${esc(fmt(v21))}</strong></td>
     </tr>`;
   }).join("");
   document.getElementById("ablation-per-case").innerHTML = `<table>
-    <thead><tr><th>Case</th><th>Pre-Committed Gold</th><th>baseline_off</th><th>skill_guided_v1</th><th>hardened_v2_schema</th></tr></thead>
+    <thead><tr><th>Case</th><th>Pre-Committed Gold</th><th>baseline_off</th><th>skill_guided_v1</th><th>hardened_v2_schema</th><th>hardened_v2_1_full</th></tr></thead>
     <tbody>${perRows}</tbody></table>`;
 }
 
