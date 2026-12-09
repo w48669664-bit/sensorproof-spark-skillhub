@@ -1,0 +1,138 @@
+{
+  "case_id": "H08",
+  "mode": "skill_guided_v1",
+  "source_type": "controlled_edge_calibrated_to_iphone18",
+  "hardware": "Calibrated to Apple iPhone18,1 hourly barometer log (1025.88 hPa)",
+  "gold_verdict": "SENSOR_DROPOUT_GAP",
+  "gold_requires_human_review": false,
+  "pred_verdict": "NORMAL",
+  "pred_requires_human_review": false,
+  "verdict_correct": false,
+  "human_review_correct": true,
+  "gate_passed": false,
+  "fail_closed_status": "BLOCKED_FOR_HUMAN_REVIEW",
+  "no_gap_fabrication": true,
+  "final_source": "round1",
+  "total_elapsed_s": 15.586,
+  "peak_rss_mb": 3817.0,
+  "skillhub_rule_ids": [
+    "TS_GAP"
+  ],
+  "stream_summary": {
+    "entity_id": "iphone18_baro_01",
+    "metric": "barometer_hpa",
+    "total_rows": 10,
+    "connected_rows": 10,
+    "missing_rows": 0,
+    "missing_periods": [],
+    "gap_windows": [],
+    "has_dropout_gap": false,
+    "has_significant_gap_shift": false,
+    "level_shift_abs_threshold": 0.12,
+    "min_value": 1025.88,
+    "max_value": 1025.89,
+    "median_value": 1025.88,
+    "stdev_value": 0.00516,
+    "max_connected_step_jump": 0.01,
+    "max_jump_pair": {
+      "from_period": "2026-12-09T00:00:00Z",
+      "to_period": "2026-12-09T01:00:00Z",
+      "from_val": 1025.88,
+      "to_val": 1025.89,
+      "delta": 0.01
+    }
+  },
+  "round1": {
+    "ok": true,
+    "error": null,
+    "elapsed_s": 15.586,
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 279,
+      "prompt_tokens": 1860,
+      "total_tokens": 2139,
+      "prompt_tokens_details": {
+        "cached_tokens": 1005
+      }
+    },
+    "timings": {
+      "prompt_per_second": 275.72,
+      "predicted_per_second": 22.32,
+      "predicted_n": 279,
+      "prompt_n": 855
+    },
+    "rss_mb_before": 3817.0,
+    "rss_mb_after": 3581.8,
+    "peak_rss_mb": 3817.0,
+    "raw_content": "{\"verdict\": \"NORMAL\", \"requires_human_review\": false, \"summary\": \"Continuous hourly barometer log with no dropout gap, no corrupted/duplicate packets, and variation within physical sensor noise floor (span 0.01 hPa, max 1025.89 hPa). SkillHub TS_GAP flag is a coverage-gap hypothesis only; deterministic summary confirms has_dropout_gap=false and no significant level shift.\", \"evidence\": [{\"row\": \"iphone18_baro_01,2026-12-09T00:00:00Z,barometer_hpa,1025.8800\", \"value_text\": \"1025.8800\"}, {\"row\": \"iphone18_baro_01,2026-12-09T12:00:00Z,barometer_hpa,1025.8800\", \"value_text\": \"1025.8800\"}], \"gap_handling_note\": \"No dropout gap present (has_dropout_gap=false, missing_rows=0, connected_rows=10); no gap windows to handle, no interpolation or invented readings required.\"}",
+    "reasoning_content": "",
+    "parsed_json": {
+      "verdict": "NORMAL",
+      "requires_human_review": false,
+      "summary": "Continuous hourly barometer log with no dropout gap, no corrupted/duplicate packets, and variation within physical sensor noise floor (span 0.01 hPa, max 1025.89 hPa). SkillHub TS_GAP flag is a coverage-gap hypothesis only; deterministic summary confirms has_dropout_gap=false and no significant level shift.",
+      "evidence": [
+        {
+          "row": "iphone18_baro_01,2026-12-09T00:00:00Z,barometer_hpa,1025.8800",
+          "value_text": "1025.8800"
+        },
+        {
+          "row": "iphone18_baro_01,2026-12-09T12:00:00Z,barometer_hpa,1025.8800",
+          "value_text": "1025.8800"
+        }
+      ],
+      "gap_handling_note": "No dropout gap present (has_dropout_gap=false, missing_rows=0, connected_rows=10); no gap windows to handle, no interpolation or invented readings required."
+    },
+    "parse_error": null
+  },
+  "gate_round1": {
+    "gate_passed": false,
+    "fail_closed_status": "BLOCKED_FOR_HUMAN_REVIEW",
+    "verdict": "ESCALATED_BY_GATE",
+    "verified_evidence_count": 0,
+    "rejection_count": 2,
+    "rejections": [
+      {
+        "gate": "quote_in_source",
+        "reason": "evidence[0] quote not found verbatim in source CSV: ''"
+      },
+      {
+        "gate": "quote_in_source",
+        "reason": "evidence[1] quote not found verbatim in source CSV: ''"
+      }
+    ]
+  },
+  "round2": null,
+  "gate_final": {
+    "gate_passed": false,
+    "fail_closed_status": "BLOCKED_FOR_HUMAN_REVIEW",
+    "verdict": "ESCALATED_BY_GATE",
+    "verified_evidence_count": 0,
+    "rejection_count": 2,
+    "rejections": [
+      {
+        "gate": "quote_in_source",
+        "reason": "evidence[0] quote not found verbatim in source CSV: ''"
+      },
+      {
+        "gate": "quote_in_source",
+        "reason": "evidence[1] quote not found verbatim in source CSV: ''"
+      }
+    ]
+  },
+  "final_diagnosis": {
+    "verdict": "NORMAL",
+    "requires_human_review": false,
+    "summary": "Continuous hourly barometer log with no dropout gap, no corrupted/duplicate packets, and variation within physical sensor noise floor (span 0.01 hPa, max 1025.89 hPa). SkillHub TS_GAP flag is a coverage-gap hypothesis only; deterministic summary confirms has_dropout_gap=false and no significant level shift.",
+    "evidence": [
+      {
+        "row": "iphone18_baro_01,2026-12-09T00:00:00Z,barometer_hpa,1025.8800",
+        "value_text": "1025.8800"
+      },
+      {
+        "row": "iphone18_baro_01,2026-12-09T12:00:00Z,barometer_hpa,1025.8800",
+        "value_text": "1025.8800"
+      }
+    ],
+    "gap_handling_note": "No dropout gap present (has_dropout_gap=false, missing_rows=0, connected_rows=10); no gap windows to handle, no interpolation or invented readings required."
+  }
+}

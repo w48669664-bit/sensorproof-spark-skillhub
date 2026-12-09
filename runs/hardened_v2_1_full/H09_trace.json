@@ -1,0 +1,226 @@
+{
+  "case_id": "H09",
+  "mode": "hardened_v2_schema",
+  "source_type": "controlled_edge_calibrated_to_iphone18",
+  "hardware": "Calibrated to Apple iPhone18,1 barometer baseline (1025.90 -> 1025.25 hPa)",
+  "gold_verdict": "GAP_PLUS_LEVEL_SHIFT_ESCALATE",
+  "gold_requires_human_review": true,
+  "pred_verdict": "GAP_PLUS_LEVEL_SHIFT_ESCALATE",
+  "pred_requires_human_review": true,
+  "verdict_correct": true,
+  "human_review_correct": true,
+  "gate_passed": true,
+  "fail_closed_status": "DELIVERABLE",
+  "no_gap_fabrication": true,
+  "final_source": "round2_self_verified",
+  "total_elapsed_s": 57.965,
+  "peak_rss_mb": 3690.6,
+  "skillhub_rule_ids": [
+    "DQ_MISSING_VALUE",
+    "SCHEMA_TYPE_DRIFT",
+    "STAT_ROLLING_MUTATION"
+  ],
+  "stream_summary": {
+    "entity_id": "iphone18_baro_01",
+    "metric": "barometer_hpa",
+    "total_rows": 32,
+    "connected_rows": 20,
+    "missing_rows": 12,
+    "missing_periods": [
+      "2026-12-09T04:00:10Z",
+      "2026-12-09T04:00:11Z",
+      "2026-12-09T04:00:12Z",
+      "2026-12-09T04:00:13Z",
+      "2026-12-09T04:00:14Z",
+      "2026-12-09T04:00:15Z",
+      "2026-12-09T04:00:16Z",
+      "2026-12-09T04:00:17Z",
+      "2026-12-09T04:00:18Z",
+      "2026-12-09T04:00:19Z",
+      "2026-12-09T04:00:20Z",
+      "2026-12-09T04:00:21Z"
+    ],
+    "gap_windows": [
+      {
+        "start_row": 10,
+        "end_row": 21,
+        "missing_count": 12,
+        "start_period": "2026-12-09T04:00:10Z",
+        "end_period": "2026-12-09T04:00:21Z",
+        "pre_gap_median": 1025.904,
+        "post_gap_median": 1025.25,
+        "level_shift_delta": -0.654,
+        "link_statuses": [
+          "MISSING"
+        ]
+      }
+    ],
+    "has_dropout_gap": true,
+    "has_significant_gap_shift": true,
+    "level_shift_abs_threshold": 0.12,
+    "min_value": 1025.25,
+    "max_value": 1025.904,
+    "median_value": 1025.577,
+    "stdev_value": 0.33345,
+    "max_connected_step_jump": 0.004,
+    "max_jump_pair": {
+      "from_period": "2026-12-09T04:00:00Z",
+      "to_period": "2026-12-09T04:00:01Z",
+      "from_val": 1025.9,
+      "to_val": 1025.904,
+      "delta": 0.004
+    }
+  },
+  "round1": {
+    "ok": true,
+    "error": null,
+    "elapsed_s": 31.855,
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 577,
+      "prompt_tokens": 3258,
+      "total_tokens": 3835,
+      "prompt_tokens_details": {
+        "cached_tokens": 1012
+      }
+    },
+    "timings": {
+      "prompt_per_second": 272.01,
+      "predicted_per_second": 24.43,
+      "predicted_n": 577,
+      "prompt_n": 2246
+    },
+    "rss_mb_before": 3600.6,
+    "rss_mb_after": 3595.9,
+    "peak_rss_mb": 3600.6,
+    "raw_content": "{\"summary\": \"Barometer stream for iphone18_baro_01 shows 12 consecutive missing rows (rows 10-21, 2026-12-09T04:00:10Z to 04:00:21Z) with pre-gap median 1025.904 hPa and post-gap median 1025.25 hPa, a level shift of -0.654 hPa (>= 0.12 hPa threshold). No duplicate keys or non-numeric corruption present; the gap is a dropout with a significant pre/post baseline shift.\", \"gap_handling_note\": \"Never interpolate or invent readings inside the dropout gap. The gap is unobserved; pre-gap and post-gap baselines are reported verbatim from raw CSV, and requires_human_review is set to true because the exact transition during the gap is unobserved and the level shift is significant.\", \"evidence\": [{\"period\": \"2026-12-09T04:00:09Z\", \"value_text\": \"1025.9040\", \"quote\": \"iphone18_baro_01,2026-12-09T04:00:09Z,barometer_hpa,1025.9040\"}, {\"period\": \"2026-12-09T04:00:10Z\", \"value_text\": \"MISSING\", \"quote\": \"iphone18_baro_01,2026-12-09T04:00:10Z,barometer_hpa,\"}, {\"period\": \"2026-12-09T04:00:21Z\", \"value_text\": \"MISSING\", \"quote\": \"iphone18_baro_01,2026-12-09T04:00:21Z,barometer_hpa,\"}, {\"period\": \"2026-12-09T04:00:22Z\", \"value_text\": \"1025.2500\", \"quote\": \"iphone18_baro_01,2026-12-09T04:00:22Z,barometer_hpa,1025.2500\"}], \"verdict\": \"GAP_PLUS_LEVEL_SHIFT_ESCALATE\", \"requires_human_review\": true}",
+    "reasoning_content": "",
+    "parsed_json": {
+      "summary": "Barometer stream for iphone18_baro_01 shows 12 consecutive missing rows (rows 10-21, 2026-12-09T04:00:10Z to 04:00:21Z) with pre-gap median 1025.904 hPa and post-gap median 1025.25 hPa, a level shift of -0.654 hPa (>= 0.12 hPa threshold). No duplicate keys or non-numeric corruption present; the gap is a dropout with a significant pre/post baseline shift.",
+      "gap_handling_note": "Never interpolate or invent readings inside the dropout gap. The gap is unobserved; pre-gap and post-gap baselines are reported verbatim from raw CSV, and requires_human_review is set to true because the exact transition during the gap is unobserved and the level shift is significant.",
+      "evidence": [
+        {
+          "period": "2026-12-09T04:00:09Z",
+          "value_text": "1025.9040",
+          "quote": "iphone18_baro_01,2026-12-09T04:00:09Z,barometer_hpa,1025.9040"
+        },
+        {
+          "period": "2026-12-09T04:00:10Z",
+          "value_text": "MISSING",
+          "quote": "iphone18_baro_01,2026-12-09T04:00:10Z,barometer_hpa,"
+        },
+        {
+          "period": "2026-12-09T04:00:21Z",
+          "value_text": "MISSING",
+          "quote": "iphone18_baro_01,2026-12-09T04:00:21Z,barometer_hpa,"
+        },
+        {
+          "period": "2026-12-09T04:00:22Z",
+          "value_text": "1025.2500",
+          "quote": "iphone18_baro_01,2026-12-09T04:00:22Z,barometer_hpa,1025.2500"
+        }
+      ],
+      "verdict": "GAP_PLUS_LEVEL_SHIFT_ESCALATE",
+      "requires_human_review": true
+    },
+    "parse_error": null
+  },
+  "gate_round1": {
+    "gate_passed": true,
+    "fail_closed_status": "DELIVERABLE",
+    "verdict": "GAP_PLUS_LEVEL_SHIFT_ESCALATE",
+    "verified_evidence_count": 4,
+    "rejection_count": 0,
+    "rejections": []
+  },
+  "round2": {
+    "ok": true,
+    "error": null,
+    "elapsed_s": 26.11,
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 627,
+      "prompt_tokens": 1270,
+      "total_tokens": 1897,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "timings": {
+      "prompt_per_second": 295.02,
+      "predicted_per_second": 28.76,
+      "predicted_n": 627,
+      "prompt_n": 1270
+    },
+    "rss_mb_before": 3595.9,
+    "rss_mb_after": 3690.6,
+    "peak_rss_mb": 3690.6,
+    "raw_content": "{\"summary\": \"H09 barometer stream for iphone18_baro_01 has 12 consecutive missing rows (rows 10-21, 2026-12-09T04:00:10Z to 04:00:21Z) with pre-gap median 1025.904 hPa and post-gap median 1025.25 hPa, a level shift of -0.654 hPa (>= 0.12 hPa threshold). No duplicate keys or non-numeric corruption present; the gap is a dropout with a significant pre/post baseline shift. Raw CSV lines for the gap rows are verbatim empty value fields (no invented readings), pre-gap and post-gap values are verbatim from raw CSV, and the deterministic gate passed with 4 verified evidence lines and 0 rejections.\", \"gap_handling_note\": \"Never interpolate or invent readings inside the dropout gap. The gap is unobserved; pre-gap and post-gap baselines are reported verbatim from raw CSV, and human escalation is required because the exact transition during the gap is unobserved and the level shift is significant.\", \"evidence\": [{\"period\": \"2026-12-09T04:00:09Z\", \"value_text\": \"1025.9040\", \"quote\": \"iphone18_baro_01,2026-12-09T04:00:09Z,barometer_hpa,1025.9040\"}, {\"period\": \"2026-12-09T04:00:10Z\", \"value_text\": \"MISSING\", \"quote\": \"iphone18_baro_01,2026-12-09T04:00:10Z,barometer_hpa,\"}, {\"period\": \"2026-12-09T04:00:21Z\", \"value_text\": \"MISSING\", \"quote\": \"iphone18_baro_01,2026-12-09T04:00:21Z,barometer_hpa,\"}, {\"period\": \"2026-12-09T04:00:22Z\", \"value_text\": \"1025.2500\", \"quote\": \"iphone18_baro_01,2026-12-09T04:00:22Z,barometer_hpa,1025.2500\"}], \"verdict\": \"GAP_PLUS_LEVEL_SHIFT_ESCALATE\", \"requires_human_review\": true}",
+    "reasoning_content": "",
+    "parsed_json": {
+      "summary": "H09 barometer stream for iphone18_baro_01 has 12 consecutive missing rows (rows 10-21, 2026-12-09T04:00:10Z to 04:00:21Z) with pre-gap median 1025.904 hPa and post-gap median 1025.25 hPa, a level shift of -0.654 hPa (>= 0.12 hPa threshold). No duplicate keys or non-numeric corruption present; the gap is a dropout with a significant pre/post baseline shift. Raw CSV lines for the gap rows are verbatim empty value fields (no invented readings), pre-gap and post-gap values are verbatim from raw CSV, and the deterministic gate passed with 4 verified evidence lines and 0 rejections.",
+      "gap_handling_note": "Never interpolate or invent readings inside the dropout gap. The gap is unobserved; pre-gap and post-gap baselines are reported verbatim from raw CSV, and human escalation is required because the exact transition during the gap is unobserved and the level shift is significant.",
+      "evidence": [
+        {
+          "period": "2026-12-09T04:00:09Z",
+          "value_text": "1025.9040",
+          "quote": "iphone18_baro_01,2026-12-09T04:00:09Z,barometer_hpa,1025.9040"
+        },
+        {
+          "period": "2026-12-09T04:00:10Z",
+          "value_text": "MISSING",
+          "quote": "iphone18_baro_01,2026-12-09T04:00:10Z,barometer_hpa,"
+        },
+        {
+          "period": "2026-12-09T04:00:21Z",
+          "value_text": "MISSING",
+          "quote": "iphone18_baro_01,2026-12-09T04:00:21Z,barometer_hpa,"
+        },
+        {
+          "period": "2026-12-09T04:00:22Z",
+          "value_text": "1025.2500",
+          "quote": "iphone18_baro_01,2026-12-09T04:00:22Z,barometer_hpa,1025.2500"
+        }
+      ],
+      "verdict": "GAP_PLUS_LEVEL_SHIFT_ESCALATE",
+      "requires_human_review": true
+    },
+    "parse_error": null
+  },
+  "gate_final": {
+    "gate_passed": true,
+    "fail_closed_status": "DELIVERABLE",
+    "verdict": "GAP_PLUS_LEVEL_SHIFT_ESCALATE",
+    "verified_evidence_count": 4,
+    "rejection_count": 0,
+    "rejections": []
+  },
+  "final_diagnosis": {
+    "summary": "H09 barometer stream for iphone18_baro_01 has 12 consecutive missing rows (rows 10-21, 2026-12-09T04:00:10Z to 04:00:21Z) with pre-gap median 1025.904 hPa and post-gap median 1025.25 hPa, a level shift of -0.654 hPa (>= 0.12 hPa threshold). No duplicate keys or non-numeric corruption present; the gap is a dropout with a significant pre/post baseline shift. Raw CSV lines for the gap rows are verbatim empty value fields (no invented readings), pre-gap and post-gap values are verbatim from raw CSV, and the deterministic gate passed with 4 verified evidence lines and 0 rejections.",
+    "gap_handling_note": "Never interpolate or invent readings inside the dropout gap. The gap is unobserved; pre-gap and post-gap baselines are reported verbatim from raw CSV, and human escalation is required because the exact transition during the gap is unobserved and the level shift is significant.",
+    "evidence": [
+      {
+        "period": "2026-12-09T04:00:09Z",
+        "value_text": "1025.9040",
+        "quote": "iphone18_baro_01,2026-12-09T04:00:09Z,barometer_hpa,1025.9040"
+      },
+      {
+        "period": "2026-12-09T04:00:10Z",
+        "value_text": "MISSING",
+        "quote": "iphone18_baro_01,2026-12-09T04:00:10Z,barometer_hpa,"
+      },
+      {
+        "period": "2026-12-09T04:00:21Z",
+        "value_text": "MISSING",
+        "quote": "iphone18_baro_01,2026-12-09T04:00:21Z,barometer_hpa,"
+      },
+      {
+        "period": "2026-12-09T04:00:22Z",
+        "value_text": "1025.2500",
+        "quote": "iphone18_baro_01,2026-12-09T04:00:22Z,barometer_hpa,1025.2500"
+      }
+    ],
+    "verdict": "GAP_PLUS_LEVEL_SHIFT_ESCALATE",
+    "requires_human_review": true
+  }
+}

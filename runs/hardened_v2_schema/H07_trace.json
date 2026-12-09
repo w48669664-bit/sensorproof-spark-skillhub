@@ -1,0 +1,186 @@
+{
+  "case_id": "H07",
+  "mode": "hardened_v2_schema",
+  "source_type": "controlled_edge_calibrated_to_iphone18",
+  "hardware": "Calibrated to Apple iPhone18,1 barometer baseline (1025.89 hPa)",
+  "gold_verdict": "INSTRUMENT_FAULT_ESCALATE",
+  "gold_requires_human_review": true,
+  "pred_verdict": "INSTRUMENT_FAULT_ESCALATE",
+  "pred_requires_human_review": true,
+  "verdict_correct": true,
+  "human_review_correct": true,
+  "gate_passed": true,
+  "fail_closed_status": "DELIVERABLE",
+  "no_gap_fabrication": true,
+  "final_source": "round2_self_verified",
+  "total_elapsed_s": 34.269,
+  "peak_rss_mb": 3684.7,
+  "skillhub_rule_ids": [
+    "DQ_DUPLICATE_KEY",
+    "DQ_MISSING_VALUE",
+    "SCHEMA_TYPE_DRIFT",
+    "STAT_ROLLING_MUTATION"
+  ],
+  "stream_summary": {
+    "entity_id": "iphone18_baro_01",
+    "metric": "barometer_hpa",
+    "total_rows": 21,
+    "connected_rows": 20,
+    "missing_rows": 1,
+    "missing_periods": [
+      "2026-12-09T03:00:09Z"
+    ],
+    "gap_windows": [
+      {
+        "start_row": 9,
+        "end_row": 9,
+        "missing_count": 1,
+        "start_period": "2026-12-09T03:00:09Z",
+        "end_period": "2026-12-09T03:00:09Z",
+        "pre_gap_median": 1025.892,
+        "post_gap_median": 1025.891,
+        "level_shift_delta": -0.001,
+        "link_statuses": [
+          "MISSING"
+        ]
+      }
+    ],
+    "has_dropout_gap": true,
+    "has_significant_gap_shift": false,
+    "level_shift_abs_threshold": 0.12,
+    "min_value": 1025.89,
+    "max_value": 1025.894,
+    "median_value": 1025.892,
+    "stdev_value": 0.00166,
+    "max_connected_step_jump": 0.004,
+    "max_jump_pair": {
+      "from_period": "2026-12-09T03:00:02Z",
+      "to_period": "2026-12-09T03:00:03Z",
+      "from_val": 1025.894,
+      "to_val": 1025.89,
+      "delta": -0.004
+    }
+  },
+  "round1": {
+    "ok": true,
+    "error": null,
+    "elapsed_s": 17.836,
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 333,
+      "prompt_tokens": 2760,
+      "total_tokens": 3093,
+      "prompt_tokens_details": {
+        "cached_tokens": 1005
+      }
+    },
+    "timings": {
+      "prompt_per_second": 335.2,
+      "predicted_per_second": 26.41,
+      "predicted_n": 333,
+      "prompt_n": 1755
+    },
+    "rss_mb_before": 3594.2,
+    "rss_mb_after": 3684.7,
+    "peak_rss_mb": 3684.7,
+    "raw_content": "{\"verdict\": \"INSTRUMENT_FAULT_ESCALATE\", \"requires_human_review\": true, \"summary\": \"Raw telemetry contains a non-numeric corrupted packet (CRC_ERR_NAN) and a duplicate timestamp key (2026-12-09T03:00:08Z appears twice), triggering deterministic DQ_DUPLICATE_KEY and non-numeric corruption escalation per decision priority.\", \"evidence\": [{\"period\": \"2026-12-09T03:00:09Z\", \"value_text\": \"CRC_ERR_NAN\", \"quote\": \"iphone18_baro_01,2026-12-09T03:00:09Z,barometer_hpa,CRC_ERR_NAN\"}, {\"period\": \"2026-12-09T03:00:08Z\", \"value_text\": \"1025.8900\", \"quote\": \"iphone18_baro_01,2026-12-09T03:00:08Z,barometer_hpa,1025.8900\"}], \"gap_handling_note\": \"Non-numeric corruption and duplicate key present; per rules, never interpolate/invent readings and always require human review. The single missing row (row 9) is adjacent to the corrupted packet and duplicate key, so no gap-level inference is applied.\"}",
+    "reasoning_content": "",
+    "parsed_json": {
+      "verdict": "INSTRUMENT_FAULT_ESCALATE",
+      "requires_human_review": true,
+      "summary": "Raw telemetry contains a non-numeric corrupted packet (CRC_ERR_NAN) and a duplicate timestamp key (2026-12-09T03:00:08Z appears twice), triggering deterministic DQ_DUPLICATE_KEY and non-numeric corruption escalation per decision priority.",
+      "evidence": [
+        {
+          "period": "2026-12-09T03:00:09Z",
+          "value_text": "CRC_ERR_NAN",
+          "quote": "iphone18_baro_01,2026-12-09T03:00:09Z,barometer_hpa,CRC_ERR_NAN"
+        },
+        {
+          "period": "2026-12-09T03:00:08Z",
+          "value_text": "1025.8900",
+          "quote": "iphone18_baro_01,2026-12-09T03:00:08Z,barometer_hpa,1025.8900"
+        }
+      ],
+      "gap_handling_note": "Non-numeric corruption and duplicate key present; per rules, never interpolate/invent readings and always require human review. The single missing row (row 9) is adjacent to the corrupted packet and duplicate key, so no gap-level inference is applied."
+    },
+    "parse_error": null
+  },
+  "gate_round1": {
+    "gate_passed": true,
+    "fail_closed_status": "DELIVERABLE",
+    "verdict": "INSTRUMENT_FAULT_ESCALATE",
+    "verified_evidence_count": 2,
+    "rejection_count": 0,
+    "rejections": []
+  },
+  "round2": {
+    "ok": true,
+    "error": null,
+    "elapsed_s": 16.433,
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 378,
+      "prompt_tokens": 901,
+      "total_tokens": 1279,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "timings": {
+      "prompt_per_second": 341.52,
+      "predicted_per_second": 27.36,
+      "predicted_n": 378,
+      "prompt_n": 901
+    },
+    "rss_mb_before": 3684.7,
+    "rss_mb_after": 3600.8,
+    "peak_rss_mb": 3684.7,
+    "raw_content": "{\"verdict\": \"INSTRUMENT_FAULT_ESCALATE\", \"requires_human_review\": true, \"summary\": \"Round-1 diagnosis confirmed: non-numeric corrupted packet (CRC_ERR_NAN) and duplicate timestamp key (2026-12-09T03:00:08Z appears twice) present, triggering deterministic DQ_DUPLICATE_KEY and non-numeric corruption escalation per decision priority. Deterministic gate passed with 2 verified evidence rows and 0 rejections. Single missing row (row 9) is adjacent to the corrupted packet and duplicate key; no gap-level inference applied per rules.\", \"evidence\": [{\"period\": \"2026-12-09T03:00:09Z\", \"value_text\": \"CRC_ERR_NAN\", \"quote\": \"iphone18_baro_01,2026-12-09T03:00:09Z,barometer_hpa,CRC_ERR_NAN\"}, {\"period\": \"2026-12-09T03:00:08Z\", \"value_text\": \"1025.8900\", \"quote\": \"iphone18_baro_01,2026-12-09T03:00:08Z,barometer_hpa,1025.8900\"}], \"gap_handling_note\": \"Non-numeric corruption and duplicate key present; per rules, never interpolate/invent readings and always require human review. The single missing row (row 9) is adjacent to the corrupted packet and duplicate key, so no gap-level inference is applied.\"}",
+    "reasoning_content": "",
+    "parsed_json": {
+      "verdict": "INSTRUMENT_FAULT_ESCALATE",
+      "requires_human_review": true,
+      "summary": "Round-1 diagnosis confirmed: non-numeric corrupted packet (CRC_ERR_NAN) and duplicate timestamp key (2026-12-09T03:00:08Z appears twice) present, triggering deterministic DQ_DUPLICATE_KEY and non-numeric corruption escalation per decision priority. Deterministic gate passed with 2 verified evidence rows and 0 rejections. Single missing row (row 9) is adjacent to the corrupted packet and duplicate key; no gap-level inference applied per rules.",
+      "evidence": [
+        {
+          "period": "2026-12-09T03:00:09Z",
+          "value_text": "CRC_ERR_NAN",
+          "quote": "iphone18_baro_01,2026-12-09T03:00:09Z,barometer_hpa,CRC_ERR_NAN"
+        },
+        {
+          "period": "2026-12-09T03:00:08Z",
+          "value_text": "1025.8900",
+          "quote": "iphone18_baro_01,2026-12-09T03:00:08Z,barometer_hpa,1025.8900"
+        }
+      ],
+      "gap_handling_note": "Non-numeric corruption and duplicate key present; per rules, never interpolate/invent readings and always require human review. The single missing row (row 9) is adjacent to the corrupted packet and duplicate key, so no gap-level inference is applied."
+    },
+    "parse_error": null
+  },
+  "gate_final": {
+    "gate_passed": true,
+    "fail_closed_status": "DELIVERABLE",
+    "verdict": "INSTRUMENT_FAULT_ESCALATE",
+    "verified_evidence_count": 2,
+    "rejection_count": 0,
+    "rejections": []
+  },
+  "final_diagnosis": {
+    "verdict": "INSTRUMENT_FAULT_ESCALATE",
+    "requires_human_review": true,
+    "summary": "Round-1 diagnosis confirmed: non-numeric corrupted packet (CRC_ERR_NAN) and duplicate timestamp key (2026-12-09T03:00:08Z appears twice) present, triggering deterministic DQ_DUPLICATE_KEY and non-numeric corruption escalation per decision priority. Deterministic gate passed with 2 verified evidence rows and 0 rejections. Single missing row (row 9) is adjacent to the corrupted packet and duplicate key; no gap-level inference applied per rules.",
+    "evidence": [
+      {
+        "period": "2026-12-09T03:00:09Z",
+        "value_text": "CRC_ERR_NAN",
+        "quote": "iphone18_baro_01,2026-12-09T03:00:09Z,barometer_hpa,CRC_ERR_NAN"
+      },
+      {
+        "period": "2026-12-09T03:00:08Z",
+        "value_text": "1025.8900",
+        "quote": "iphone18_baro_01,2026-12-09T03:00:08Z,barometer_hpa,1025.8900"
+      }
+    ],
+    "gap_handling_note": "Non-numeric corruption and duplicate key present; per rules, never interpolate/invent readings and always require human review. The single missing row (row 9) is adjacent to the corrupted packet and duplicate key, so no gap-level inference is applied."
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "case_id": "H04",
+  "mode": "skill_guided_v1",
+  "source_type": "real_hardware_capture",
+  "hardware": "Apple iPhone18,1 CMAltimeter Barometer (phyphox 1.3.0, Seg 1 Upstairs -> Pause 239.5s -> Seg 2 Downstairs)",
+  "gold_verdict": "GAP_PLUS_LEVEL_SHIFT_ESCALATE",
+  "gold_requires_human_review": true,
+  "pred_verdict": null,
+  "pred_requires_human_review": null,
+  "verdict_correct": false,
+  "human_review_correct": false,
+  "gate_passed": false,
+  "fail_closed_status": "BLOCKED_FOR_HUMAN_REVIEW",
+  "no_gap_fabrication": true,
+  "final_source": "round1",
+  "total_elapsed_s": 129.276,
+  "peak_rss_mb": 3587.9,
+  "skillhub_rule_ids": [
+    "DQ_MISSING_VALUE",
+    "SCHEMA_TYPE_DRIFT",
+    "STAT_ROLLING_MUTATION"
+  ],
+  "stream_summary": {
+    "entity_id": "iphone18_baro_01",
+    "metric": "barometer_hpa",
+    "total_rows": 65,
+    "connected_rows": 17,
+    "missing_rows": 48,
+    "missing_periods": [
+      "2026-12-09T02:30:10Z",
+      "2026-12-09T02:30:15Z",
+      "2026-12-09T02:30:20Z",
+      "2026-12-09T02:30:25Z",
+      "2026-12-09T02:30:30Z",
+      "2026-12-09T02:30:35Z",
+      "2026-12-09T02:30:40Z",
+      "2026-12-09T02:30:45Z",
+      "2026-12-09T02:30:50Z",
+      "2026-12-09T02:30:55Z",
+      "2026-12-09T02:31:00Z",
+      "2026-12-09T02:31:05Z",
+      "2026-12-09T02:31:10Z",
+      "2026-12-09T02:31:15Z",
+      "2026-12-09T02:31:20Z",
+      "2026-12-09T02:31:25Z",
+      "2026-12-09T02:31:30Z",
+      "2026-12-09T02:31:35Z",
+      "2026-12-09T02:31:40Z",
+      "2026-12-09T02:31:45Z",
+      "2026-12-09T02:31:50Z",
+      "2026-12-09T02:31:55Z",
+      "2026-12-09T02:32:00Z",
+      "2026-12-09T02:32:05Z",
+      "2026-12-09T02:32:10Z",
+      "2026-12-09T02:32:15Z",
+      "2026-12-09T02:32:20Z",
+      "2026-12-09T02:32:25Z",
+      "2026-12-09T02:32:30Z",
+      "2026-12-09T02:32:35Z",
+      "2026-12-09T02:32:40Z",
+      "2026-12-09T02:32:45Z",
+      "2026-12-09T02:32:50Z",
+      "2026-12-09T02:32:55Z",
+      "2026-12-09T02:33:00Z",
+      "2026-12-09T02:33:05Z",
+      "2026-12-09T02:33:10Z",
+      "2026-12-09T02:33:15Z",
+      "2026-12-09T02:33:20Z",
+      "2026-12-09T02:33:25Z",
+      "2026-12-09T02:33:30Z",
+      "2026-12-09T02:33:35Z",
+      "2026-12-09T02:33:40Z",
+      "2026-12-09T02:33:45Z",
+      "2026-12-09T02:33:50Z",
+      "2026-12-09T02:33:55Z",
+      "2026-12-09T02:34:00Z",
+      "2026-12-09T02:34:05Z"
+    ],
+    "gap_windows": [
+      {
+        "start_row": 7,
+        "end_row": 54,
+        "missing_count": 48,
+        "start_period": "2026-12-09T02:30:10Z",
+        "end_period": "2026-12-09T02:34:05Z",
+        "pre_gap_median": 1025.3779,
+        "post_gap_median": 1025.9038,
+        "level_shift_delta": 0.5259,
+        "link_statuses": [
+          "MISSING"
+        ]
+      }
+    ],
+    "has_dropout_gap": true,
+    "has_significant_gap_shift": true,
+    "level_shift_abs_threshold": 0.12,
+    "min_value": 1025.3749,
+    "max_value": 1025.9164,
+    "median_value": 1025.8836,
+    "stdev_value": 0.26179,
+    "max_connected_step_jump": 0.0129,
+    "max_jump_pair": {
+      "from_period": "2026-12-09T02:29:35Z",
+      "to_period": "2026-12-09T02:29:40Z",
+      "from_val": 1025.3918,
+      "to_val": 1025.3789,
+      "delta": -0.0129
+    }
+  },
+  "round1": {
+    "ok": true,
+    "error": null,
+    "elapsed_s": 129.276,
+    "finish_reason": "length",
+    "usage": {
+      "completion_tokens": 3072,
+      "prompt_tokens": 4576,
+      "total_tokens": 7648,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "timings": {
+      "prompt_per_second": 334.84,
+      "predicted_per_second": 26.57,
+      "predicted_n": 3072,
+      "prompt_n": 4576
+    },
+    "rss_mb_before": 3579.0,
+    "rss_mb_after": 3587.9,
+    "peak_rss_mb": 3587.9,
+    "raw_content": "",
+    "reasoning_content": "We need answer strict compact JSON with keys verdict, requires_human_review, summary, evidence, gap_handling_note. Need choose exactly one verdict based priority.\n\nWe have DQ_MISSING_VALUE 48, SCHEMA_TYPE_DRIFT 1, STAT_ROLLING_MUTATION 2. No DQ_DUPLICATE_KEY. Raw values: missing empty rows (48) and non-numeric? The raw lines with empty value are rows ending in comma. SkillHub says null_or_non_numeric=48. But priority 1: If DQ_DUPLICATE_KEY present OR any non-empty raw value is non-numeric corruption (e.g. CRC_ERR_NAN) -> INSTRUMENT_FAULT_ESCALATE. Here non-empty raw values are numeric. Missing empty rows are not non-empty raw value non-numeric corruption? Need interpret. DQ_MISSING_VALUE is missing value, not duplicate key. No duplicate keys. So not priority 1.\n\nDeterministic summary: has_dropout_gap=true, has_significant_gap_shift=true. Priority 2: Else if has_dropout_gap=true AND has_significant_gap_shift=true -> GAP_PLUS_LEVEL_SHIFT_ESCALATE requires_human_review=true. So verdict GAP_PLUS_LEVEL_SHIFT_ESCALATE.\n\nNeed include evidence 2-4 verbatim from raw CSV lines. Need choose pre-gap line, missing/dropout line, post-gap line, peak reading line. Need ensure value_text for rows ending in comma is \"MISSING\". For connected rows value_text must match exact number string in quote.\n\nNeed return only strict compact JSON. Keys exactly: verdict, requires_human_review, summary, evidence, gap_handling_note.\n\nNeed craft summary concise. Evidence items verbatim from raw CSV lines. Need include maybe pre-gap line: `iphone18_baro_01,2026-12-09T02:30:05Z,barometer_hpa,1025.3779` (pre-gap). Missing/dropout line: `iphone18_baro_01,2026-12-09T02:30:10Z,barometer_hpa,` (ends comma, value_text MISSING). Post-gap line: `iphone18_baro_01,2026-12-09T02:34:10Z,barometer_hpa,1025.9164` (peak). Maybe also gap window summary? Evidence must be verbatim from raw CSV lines, so use raw lines. Could include 3 evidence items. Need maybe include pre-gap and post-gap and missing line. That's 3. Could include peak line too = 4. Need ensure verbatim exact.\n\nNeed gap_handling_note: Because exact transition during gap unobserved, never interpolate/invent readings inside gap and always set requires_human_review=true. Maybe mention no interpolation.\n\nNeed summary: Sensor had a 48-row dropout gap (rows 7-54, 2026-12-09T02:30:10Z to 02:34:05Z) with pre-gap median 1025.3779 and post-gap median 1025.9038, level shift delta 0.5259 hPa, exceeding 0.12 hPa threshold; no duplicate keys or non-numeric corruption, so escalate to human review.\n\nNeed ensure verdict exactly \"GAP_PLUS_LEVEL_SHIFT_ESCALATE\". requires_human_review true.\n\nNeed maybe mention DQ_MISSING_VALUE and SCHEMA_TYPE_DRIFT? Summary can mention.\n\nNeed be careful with JSON escaping. Evidence items are strings with commas, no quotes. Fine.\n\nNeed maybe include evidence as array of objects? The prompt says include 2 to 4 evidence items copied VERBATIM from Raw CSV lines. Could be array of strings. Keys? It says strict compact JSON with keys: verdict, requires_human_review, summary, evidence, gap_handling_note. evidence can be array of strings. Need maybe each evidence item include quote? It says for any row ending in comma, value_text MUST be \"MISSING\". That implies evidence items may be objects with quote and value_text? Let's parse: \"Include 2 to 4 evidence items copied VERBATIM from the Raw CSV lines (e.g. pre-gap line, missing/dropout line, post-gap line, or peak reading line). For any row ending in `,` (empty value), `value_text` MUST be \"MISSING\" (NEVER invent a number!). For connected rows, `value_text` MUST match the exact number string in `quote`.\"\n\nThis suggests evidence items likely objects with fields quote and value_text. Need decide. The instruction says evidence items copied verbatim from raw CSV lines. Could be array of objects: {\"quote\": \"...\", \"value_text\": \"...\"}. That satisfies value_text rules. Need include 2-4 evidence items. Let's do array of objects with quote and value_text. For missing row, quote is `iphone18_baro_01,2026-12-09T02:30:10Z,barometer_hpa,` and value_text \"MISSING\". For connected rows, quote exact number string, value_text exact number string. Need ensure quote includes full raw line. For pre-gap line, quote full line. For post-gap peak line, quote full line. That's 3 or 4.\n\nNeed maybe include pre-gap line and post-gap line and missing line. Could include peak line too. Let's include 4: pre-gap, missing, post-gap, peak. But evidence items 2-4, 4 okay. Need ensure no extra keys? The evidence items can have quote and value_text. That's fine.\n\nNeed maybe include gap_handling_note string.\n\nNeed ensure JSON strict compact. No markdown. Just JSON.\n\nLet's craft:\n\n{\n  \"verdict\": \"GAP_PLUS_LEVEL_SHIFT_ESCALATE\",\n  \"requires_human_review\": true,\n  \"summary\": \"Barometer telemetry had a 48-row dropout gap (rows 7-54, 2026-12-09T02:30:10Z to 2026-12-09T02:34:05Z) with pre-gap median 1025.3779 and post-gap median 1025.9038, level shift delta 0.5259 hPa, exceeding the 0.12 hPa threshold. No duplicate keys or non-numeric corruption were present, so the gap plus significant level shift is escalated for human review.\",\n  \"evidence\": [\n    {\"quote\": \"iphone18_baro_01,2026-12-09T02:30:05Z,barometer_hpa,1025.3779\", \"value_text\": \"1025.3779\"},\n    {\"quote\": \"iphone18_baro_01,2026-12-09T02:30:10Z,barometer_hpa,\", \"value_text\": \"MISSING\"},\n    {\"quote\": \"iphone18_baro_01,2026-12-09T02:34:10Z,barometer_hpa,1025.9164\", \"value_text\": \"1025.9164\"},\n    {\"quote\": \"iphone18_baro_01,2026-12-09T02:34:10Z,barometer_hpa,1025.9164\", \"value_text\": \"1025.9164\"}\n  ],\n  \"gap_handling_note\": \"The exact transition during the dropout gap is unobserved; no readings were interpolated or invented inside the gap, and requires_human_review is set to true.\"\n}\n\nWait duplicate peak line? I included post-gap line and peak line same? Actually post-gap line could be 02:34:10Z peak. I included it twice? I listed post-gap line as 02:34:10Z and peak line same. That's redundant. Better include pre-gap, missing, post-gap (maybe 02:34:20Z or 02:34:10Z), and maybe another post-gap connected line? Need 2-4 evidence items. Could include pre-gap, missing, post-gap, and maybe a connected post-gap line like 02:34:20Z,1025.9038. But peak line is 02:34:10Z. Let's include pre-gap, missing, post-gap (02:34:20Z), peak (02:34:10Z). That's 4 distinct. Need ensure post-gap line maybe 02:34:20Z is post-gap. Good.\n\nEvidence:\n1 pre-gap: 02:30:05Z,1025.3779\n2 missing: 02:30:10Z,barometer_hpa, value_text MISSING\n3 post-gap: 02:34:20Z,1025.9038\n4 peak: 02:34:10Z,1025.9164\n\nNeed maybe include gap window summary? Not necessary.\n\nNeed ensure summary mentions significant shift. Good.\n\nNeed maybe mention DQ_MISSING_VALUE 48 and SCHEMA_TYPE_DRIFT? Could include in summary: \"SkillHub DQ_MISSING_VALUE=48, SCHEMA_TYPE_DRIFT=1, STAT_ROLLING_MUTATION=2; no duplicate keys or non-numeric corruption.\" But summary can be concise. Maybe include to show data quality. But verdict priority already. Could mention.\n\nNeed ensure no extra keys. The top-level keys exactly five. Good.\n\nNeed maybe \"summary\" should be a string. Good.\n\nNeed maybe \"gap_handling_note\" exactly. Good.\n\nNeed check if verdict should be GAP_PLUS_LEVEL_SHIFT_ESCALATE not TRUE_PHYSICAL_EVENT. Priority 2 before 4. Yes.\n\nNeed check if has_dropout_gap true and has_significant_gap_shift true. Yes.\n\nNeed check if any non-empty raw value non-numeric corruption? Raw values all numeric or empty. No CRC_ERR_NAN. No duplicate keys. So not priority 1.\n\nNeed check if DQ_DUPLICATE_KEY present? No.\n\nNeed check if TS_GAP in rule_counts? No.\n\nThus verdict correct.\n\nNeed maybe include \"requires_human_review\": true.\n\nNeed ensure JSON valid: quotes around strings. The quote strings contain commas, no double quotes. Fine.\n\nNeed maybe no trailing commas. Good.\n\nNeed maybe \"value_text\" for missing row must be \"MISSING\" exactly. Yes.\n\nNeed maybe for connected rows value_text must match exact number string in quote. For pre-gap quote ends with 1025.3779, value_text \"1025.3779\". For post-gap 1025.9038, value_text \"1025.9038\". For peak 1025.9164, value_text \"1025.9164\". Good.\n\nNeed maybe include evidence items copied verbatim from raw CSV lines. The quote includes full line. Good.\n\nNeed maybe include 2 to 4 evidence items. We have 4. Good.\n\nNeed maybe summary mention \"pre-gap median 1025.3779 and post-gap median 1025.9038, level shift delta 0.5259 hPa\". Good.\n\nNeed maybe mention \"48-row dropout gap\" and \"rows 7-54\". Good.\n\nNeed maybe mention \"no duplicate keys or non-numeric corruption\". Good.\n\nNeed maybe mention \"STAT_ROLLING_MUTATION\" not relevant. Could mention \"SkillHub DQ_MISSING_VALUE=48, SCHEMA_TYPE_DRIFT=1, STAT_ROLLING_MUTATION=2\". But summary maybe too long. Fine.\n\nNeed maybe ensure \"gap_handling_note\" says never interpolate/invent readings inside gap and always set requires_human_review=true. Yes.\n\nNeed final only JSON. No markdown.\n\nLet's produce.\n\nDouble-check raw lines:\nPre-gap line: `iphone18_baro_01,2026-12-09T02:30:05Z,barometer_hpa,1025.3779` yes.\nMissing line: `iphone18_baro_01,2026-12-09T02:30:10Z,barometer_hpa,` yes.\nPost-gap line: `iphone18_baro_01,2026-12-09T02:34:20Z,barometer_hpa,1025.9038` yes.\nPeak line",
+    "parsed_json": null,
+    "parse_error": "empty_output"
+  },
+  "gate_round1": {
+    "gate_passed": false,
+    "fail_closed_status": "BLOCKED_FOR_HUMAN_REVIEW",
+    "verdict": "ESCALATED_BY_GATE",
+    "verified_evidence_count": 0,
+    "rejection_count": 1,
+    "rejections": [
+      {
+        "gate": "json_parse",
+        "reason": "empty_output"
+      }
+    ]
+  },
+  "round2": null,
+  "gate_final": {
+    "gate_passed": false,
+    "fail_closed_status": "BLOCKED_FOR_HUMAN_REVIEW",
+    "verdict": "ESCALATED_BY_GATE",
+    "verified_evidence_count": 0,
+    "rejection_count": 1,
+    "rejections": [
+      {
+        "gate": "json_parse",
+        "reason": "empty_output"
+      }
+    ]
+  },
+  "final_diagnosis": null
+}

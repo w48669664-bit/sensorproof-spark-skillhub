@@ -1,0 +1,28 @@
+{
+  "run_name": "ablation_thinking_h04",
+  "mode": "skill_guided_v1",
+  "thinking": "on",
+  "total_cases": 1,
+  "verdict_correct_count": 0,
+  "verdict_accuracy": 0.0,
+  "human_review_correct_count": 0,
+  "gate_passed_count": 0,
+  "strict_end_to_end_pass_count": 0,
+  "zero_gap_fabrication_count": 1,
+  "mean_elapsed_s": 129.28,
+  "peak_rss_mb": 3587.9,
+  "per_case": [
+    {
+      "case_id": "H04",
+      "source_type": "real_hardware_capture",
+      "gold_verdict": "GAP_PLUS_LEVEL_SHIFT_ESCALATE",
+      "pred_verdict": null,
+      "verdict_correct": false,
+      "human_review_correct": false,
+      "gate_passed": false,
+      "final_source": "round1",
+      "elapsed_s": 129.276,
+      "peak_rss_mb": 3587.9
+    }
+  ]
+}

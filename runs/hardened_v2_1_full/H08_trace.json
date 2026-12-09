@@ -1,0 +1,134 @@
+{
+  "case_id": "H08",
+  "mode": "hardened_v2_schema",
+  "source_type": "controlled_edge_calibrated_to_iphone18",
+  "hardware": "Calibrated to Apple iPhone18,1 hourly barometer log (1025.88 hPa)",
+  "gold_verdict": "SENSOR_DROPOUT_GAP",
+  "gold_requires_human_review": false,
+  "pred_verdict": "NORMAL",
+  "pred_requires_human_review": false,
+  "verdict_correct": false,
+  "human_review_correct": true,
+  "gate_passed": true,
+  "fail_closed_status": "DELIVERABLE",
+  "no_gap_fabrication": true,
+  "final_source": "round1",
+  "total_elapsed_s": 18.248,
+  "peak_rss_mb": 3600.6,
+  "skillhub_rule_ids": [
+    "TS_GAP"
+  ],
+  "stream_summary": {
+    "entity_id": "iphone18_baro_01",
+    "metric": "barometer_hpa",
+    "total_rows": 10,
+    "connected_rows": 10,
+    "missing_rows": 0,
+    "missing_periods": [],
+    "gap_windows": [],
+    "has_dropout_gap": false,
+    "has_significant_gap_shift": false,
+    "level_shift_abs_threshold": 0.12,
+    "min_value": 1025.88,
+    "max_value": 1025.89,
+    "median_value": 1025.88,
+    "stdev_value": 0.00516,
+    "max_connected_step_jump": 0.01,
+    "max_jump_pair": {
+      "from_period": "2026-12-09T00:00:00Z",
+      "to_period": "2026-12-09T01:00:00Z",
+      "from_val": 1025.88,
+      "to_val": 1025.89,
+      "delta": 0.01
+    }
+  },
+  "round1": {
+    "ok": true,
+    "error": null,
+    "elapsed_s": 18.248,
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 348,
+      "prompt_tokens": 1893,
+      "total_tokens": 2241,
+      "prompt_tokens_details": {
+        "cached_tokens": 1005
+      }
+    },
+    "timings": {
+      "prompt_per_second": 254.5,
+      "predicted_per_second": 24.37,
+      "predicted_n": 348,
+      "prompt_n": 888
+    },
+    "rss_mb_before": 3575.3,
+    "rss_mb_after": 3600.6,
+    "peak_rss_mb": 3600.6,
+    "raw_content": "{\"summary\":\"Barometer readings are continuous with no dropout gap and variation within physical noise floor (span 0.01 hPa, max-min 0.01 hPa < 0.12 hPa threshold); no corrupted or duplicate packets detected.\",\"gap_handling_note\":\"No dropout gap present; no gap interpolation required.\",\"evidence\":[{\"period\":\"2026-12-09T00:00:00Z\",\"value_text\":\"1025.8800\",\"quote\":\"iphone18_baro_01,2026-12-09T00:00:00Z,barometer_hpa,1025.8800\"},{\"period\":\"2026-12-09T01:00:00Z\",\"value_text\":\"1025.8900\",\"quote\":\"iphone18_baro_01,2026-12-09T01:00:00Z,barometer_hpa,1025.8900\"},{\"period\":\"2026-12-09T12:00:00Z\",\"value_text\":\"1025.8800\",\"quote\":\"iphone18_baro_01,2026-12-09T12:00:00Z,barometer_hpa,1025.8800\"}],\"verdict\":\"NORMAL\",\"requires_human_review\":false}",
+    "reasoning_content": "",
+    "parsed_json": {
+      "summary": "Barometer readings are continuous with no dropout gap and variation within physical noise floor (span 0.01 hPa, max-min 0.01 hPa < 0.12 hPa threshold); no corrupted or duplicate packets detected.",
+      "gap_handling_note": "No dropout gap present; no gap interpolation required.",
+      "evidence": [
+        {
+          "period": "2026-12-09T00:00:00Z",
+          "value_text": "1025.8800",
+          "quote": "iphone18_baro_01,2026-12-09T00:00:00Z,barometer_hpa,1025.8800"
+        },
+        {
+          "period": "2026-12-09T01:00:00Z",
+          "value_text": "1025.8900",
+          "quote": "iphone18_baro_01,2026-12-09T01:00:00Z,barometer_hpa,1025.8900"
+        },
+        {
+          "period": "2026-12-09T12:00:00Z",
+          "value_text": "1025.8800",
+          "quote": "iphone18_baro_01,2026-12-09T12:00:00Z,barometer_hpa,1025.8800"
+        }
+      ],
+      "verdict": "NORMAL",
+      "requires_human_review": false
+    },
+    "parse_error": null
+  },
+  "gate_round1": {
+    "gate_passed": true,
+    "fail_closed_status": "DELIVERABLE",
+    "verdict": "NORMAL",
+    "verified_evidence_count": 3,
+    "rejection_count": 0,
+    "rejections": []
+  },
+  "round2": null,
+  "gate_final": {
+    "gate_passed": true,
+    "fail_closed_status": "DELIVERABLE",
+    "verdict": "NORMAL",
+    "verified_evidence_count": 3,
+    "rejection_count": 0,
+    "rejections": []
+  },
+  "final_diagnosis": {
+    "summary": "Barometer readings are continuous with no dropout gap and variation within physical noise floor (span 0.01 hPa, max-min 0.01 hPa < 0.12 hPa threshold); no corrupted or duplicate packets detected.",
+    "gap_handling_note": "No dropout gap present; no gap interpolation required.",
+    "evidence": [
+      {
+        "period": "2026-12-09T00:00:00Z",
+        "value_text": "1025.8800",
+        "quote": "iphone18_baro_01,2026-12-09T00:00:00Z,barometer_hpa,1025.8800"
+      },
+      {
+        "period": "2026-12-09T01:00:00Z",
+        "value_text": "1025.8900",
+        "quote": "iphone18_baro_01,2026-12-09T01:00:00Z,barometer_hpa,1025.8900"
+      },
+      {
+        "period": "2026-12-09T12:00:00Z",
+        "value_text": "1025.8800",
+        "quote": "iphone18_baro_01,2026-12-09T12:00:00Z,barometer_hpa,1025.8800"
+      }
+    ],
+    "verdict": "NORMAL",
+    "requires_human_review": false
+  }
+}

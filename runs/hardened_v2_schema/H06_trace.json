@@ -1,0 +1,177 @@
+{
+  "case_id": "H06",
+  "mode": "hardened_v2_schema",
+  "source_type": "real_hardware_capture",
+  "hardware": "Apple iPhone18,1 3-Axis Accelerometer (phyphox 1.3.0, Post-knock Seg 1 -> Pause 14.9s -> Seg 2)",
+  "gold_verdict": "SENSOR_DROPOUT_GAP",
+  "gold_requires_human_review": false,
+  "pred_verdict": "SENSOR_DROPOUT_GAP",
+  "pred_requires_human_review": false,
+  "verdict_correct": true,
+  "human_review_correct": true,
+  "gate_passed": true,
+  "fail_closed_status": "DELIVERABLE",
+  "no_gap_fabrication": true,
+  "final_source": "round1",
+  "total_elapsed_s": 31.414,
+  "peak_rss_mb": 3607.4,
+  "skillhub_rule_ids": [
+    "DQ_MISSING_VALUE",
+    "SCHEMA_TYPE_DRIFT",
+    "STAT_IQR",
+    "STAT_ROLLING_MUTATION",
+    "STAT_ZSCORE"
+  ],
+  "stream_summary": {
+    "entity_id": "iphone18_accel_01",
+    "metric": "accel_abs_ms2",
+    "total_rows": 35,
+    "connected_rows": 21,
+    "missing_rows": 14,
+    "missing_periods": [
+      "2026-12-09T02:41:39Z",
+      "2026-12-09T02:41:40Z",
+      "2026-12-09T02:41:41Z",
+      "2026-12-09T02:41:42Z",
+      "2026-12-09T02:41:43Z",
+      "2026-12-09T02:41:44Z",
+      "2026-12-09T02:41:45Z",
+      "2026-12-09T02:41:46Z",
+      "2026-12-09T02:41:47Z",
+      "2026-12-09T02:41:48Z",
+      "2026-12-09T02:41:49Z",
+      "2026-12-09T02:41:50Z",
+      "2026-12-09T02:41:51Z",
+      "2026-12-09T02:41:52Z"
+    ],
+    "gap_windows": [
+      {
+        "start_row": 6,
+        "end_row": 19,
+        "missing_count": 14,
+        "start_period": "2026-12-09T02:41:39Z",
+        "end_period": "2026-12-09T02:41:52Z",
+        "pre_gap_median": 9.8097,
+        "post_gap_median": 9.8048,
+        "level_shift_delta": -0.0049,
+        "link_statuses": [
+          "MISSING"
+        ]
+      }
+    ],
+    "has_dropout_gap": true,
+    "has_significant_gap_shift": false,
+    "level_shift_abs_threshold": 0.8,
+    "min_value": 9.7861,
+    "max_value": 9.8682,
+    "median_value": 9.808,
+    "stdev_value": 0.01736,
+    "max_connected_step_jump": 0.0603,
+    "max_jump_pair": {
+      "from_period": "2026-12-09T02:42:02Z",
+      "to_period": "2026-12-09T02:42:03Z",
+      "from_val": 9.8079,
+      "to_val": 9.8682,
+      "delta": 0.0603
+    }
+  },
+  "round1": {
+    "ok": true,
+    "error": null,
+    "elapsed_s": 31.414,
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 610,
+      "prompt_tokens": 4004,
+      "total_tokens": 4614,
+      "prompt_tokens_details": {
+        "cached_tokens": 1005
+      }
+    },
+    "timings": {
+      "prompt_per_second": 324.54,
+      "predicted_per_second": 27.53,
+      "predicted_n": 610,
+      "prompt_n": 2999
+    },
+    "rss_mb_before": 3586.0,
+    "rss_mb_after": 3607.4,
+    "peak_rss_mb": 3607.4,
+    "raw_content": "{\"verdict\": \"SENSOR_DROPOUT_GAP\", \"requires_human_review\": false, \"summary\": \"Accelerometer telemetry shows a 14-row dropout gap (2026-12-09T02:41:39Z to 2026-12-09T02:41:52Z) with empty value rows; pre-gap median 9.8097 and post-gap median 9.8048 differ by only -0.0049 m/s^2, well below the 0.50 m/s^2 significant-shift threshold. No corrupted non-numeric packets or duplicate keys present, so this is a sensor dropout gap with no level shift escalation.\", \"evidence\": [{\"period\": \"2026-12-09T02:41:33Z\", \"value_text\": \"9.7861\", \"quote\": \"iphone18_accel_01,2026-12-09T02:41:33Z,accel_abs_ms2,9.7861\"}, {\"period\": \"2026-12-09T02:41:39Z\", \"value_text\": \"MISSING\", \"quote\": \"iphone18_accel_01,2026-12-09T02:41:39Z,accel_abs_ms2,\"}, {\"period\": \"2026-12-09T02:41:52Z\", \"value_text\": \"MISSING\", \"quote\": \"iphone18_accel_01,2026-12-09T02:41:52Z,accel_abs_ms2,\"}, {\"period\": \"2026-12-09T02:41:59Z\", \"value_text\": \"9.8253\", \"quote\": \"iphone18_accel_01,2026-12-09T02:41:59Z,accel_abs_ms2,9.8253\"}], \"gap_handling_note\": \"No readings were interpolated or invented inside the dropout gap; missing rows are preserved verbatim as empty values with value_text=MISSING per provenance rules. Pre-gap and post-gap medians show no significant level shift (delta -0.0049 m/s^2 < 0.50 m/s^2 threshold), so no escalation to GAP_PLUS_LEVEL_SHIFT_ESCALATE is required.\"}",
+    "reasoning_content": "",
+    "parsed_json": {
+      "verdict": "SENSOR_DROPOUT_GAP",
+      "requires_human_review": false,
+      "summary": "Accelerometer telemetry shows a 14-row dropout gap (2026-12-09T02:41:39Z to 2026-12-09T02:41:52Z) with empty value rows; pre-gap median 9.8097 and post-gap median 9.8048 differ by only -0.0049 m/s^2, well below the 0.50 m/s^2 significant-shift threshold. No corrupted non-numeric packets or duplicate keys present, so this is a sensor dropout gap with no level shift escalation.",
+      "evidence": [
+        {
+          "period": "2026-12-09T02:41:33Z",
+          "value_text": "9.7861",
+          "quote": "iphone18_accel_01,2026-12-09T02:41:33Z,accel_abs_ms2,9.7861"
+        },
+        {
+          "period": "2026-12-09T02:41:39Z",
+          "value_text": "MISSING",
+          "quote": "iphone18_accel_01,2026-12-09T02:41:39Z,accel_abs_ms2,"
+        },
+        {
+          "period": "2026-12-09T02:41:52Z",
+          "value_text": "MISSING",
+          "quote": "iphone18_accel_01,2026-12-09T02:41:52Z,accel_abs_ms2,"
+        },
+        {
+          "period": "2026-12-09T02:41:59Z",
+          "value_text": "9.8253",
+          "quote": "iphone18_accel_01,2026-12-09T02:41:59Z,accel_abs_ms2,9.8253"
+        }
+      ],
+      "gap_handling_note": "No readings were interpolated or invented inside the dropout gap; missing rows are preserved verbatim as empty values with value_text=MISSING per provenance rules. Pre-gap and post-gap medians show no significant level shift (delta -0.0049 m/s^2 < 0.50 m/s^2 threshold), so no escalation to GAP_PLUS_LEVEL_SHIFT_ESCALATE is required."
+    },
+    "parse_error": null
+  },
+  "gate_round1": {
+    "gate_passed": true,
+    "fail_closed_status": "DELIVERABLE",
+    "verdict": "SENSOR_DROPOUT_GAP",
+    "verified_evidence_count": 4,
+    "rejection_count": 0,
+    "rejections": []
+  },
+  "round2": null,
+  "gate_final": {
+    "gate_passed": true,
+    "fail_closed_status": "DELIVERABLE",
+    "verdict": "SENSOR_DROPOUT_GAP",
+    "verified_evidence_count": 4,
+    "rejection_count": 0,
+    "rejections": []
+  },
+  "final_diagnosis": {
+    "verdict": "SENSOR_DROPOUT_GAP",
+    "requires_human_review": false,
+    "summary": "Accelerometer telemetry shows a 14-row dropout gap (2026-12-09T02:41:39Z to 2026-12-09T02:41:52Z) with empty value rows; pre-gap median 9.8097 and post-gap median 9.8048 differ by only -0.0049 m/s^2, well below the 0.50 m/s^2 significant-shift threshold. No corrupted non-numeric packets or duplicate keys present, so this is a sensor dropout gap with no level shift escalation.",
+    "evidence": [
+      {
+        "period": "2026-12-09T02:41:33Z",
+        "value_text": "9.7861",
+        "quote": "iphone18_accel_01,2026-12-09T02:41:33Z,accel_abs_ms2,9.7861"
+      },
+      {
+        "period": "2026-12-09T02:41:39Z",
+        "value_text": "MISSING",
+        "quote": "iphone18_accel_01,2026-12-09T02:41:39Z,accel_abs_ms2,"
+      },
+      {
+        "period": "2026-12-09T02:41:52Z",
+        "value_text": "MISSING",
+        "quote": "iphone18_accel_01,2026-12-09T02:41:52Z,accel_abs_ms2,"
+      },
+      {
+        "period": "2026-12-09T02:41:59Z",
+        "value_text": "9.8253",
+        "quote": "iphone18_accel_01,2026-12-09T02:41:59Z,accel_abs_ms2,9.8253"
+      }
+    ],
+    "gap_handling_note": "No readings were interpolated or invented inside the dropout gap; missing rows are preserved verbatim as empty values with value_text=MISSING per provenance rules. Pre-gap and post-gap medians show no significant level shift (delta -0.0049 m/s^2 < 0.50 m/s^2 threshold), so no escalation to GAP_PLUS_LEVEL_SHIFT_ESCALATE is required."
+  }
+}

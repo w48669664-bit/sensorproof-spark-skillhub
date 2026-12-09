@@ -1,0 +1,134 @@
+{
+  "case_id": "H02",
+  "mode": "hardened_v2_schema",
+  "source_type": "real_hardware_capture",
+  "hardware": "Apple iPhone18,1 CMAltimeter Barometer (phyphox 1.3.0, Seg 3)",
+  "gold_verdict": "TRUE_PHYSICAL_EVENT",
+  "gold_requires_human_review": false,
+  "pred_verdict": "NORMAL",
+  "pred_requires_human_review": false,
+  "verdict_correct": false,
+  "human_review_correct": true,
+  "gate_passed": true,
+  "fail_closed_status": "DELIVERABLE",
+  "no_gap_fabrication": true,
+  "final_source": "round1",
+  "total_elapsed_s": 21.939,
+  "peak_rss_mb": 4128.5,
+  "skillhub_rule_ids": [
+    "STAT_ROLLING_MUTATION"
+  ],
+  "stream_summary": {
+    "entity_id": "iphone18_baro_01",
+    "metric": "barometer_hpa",
+    "total_rows": 28,
+    "connected_rows": 28,
+    "missing_rows": 0,
+    "missing_periods": [],
+    "gap_windows": [],
+    "has_dropout_gap": false,
+    "has_significant_gap_shift": false,
+    "level_shift_abs_threshold": 0.12,
+    "min_value": 1025.7482,
+    "max_value": 1025.9398,
+    "median_value": 1025.9111,
+    "stdev_value": 0.07615,
+    "max_connected_step_jump": 0.0233,
+    "max_jump_pair": {
+      "from_period": "2026-12-09T02:35:50Z",
+      "to_period": "2026-12-09T02:35:52Z",
+      "from_val": 1025.8221,
+      "to_val": 1025.7988,
+      "delta": -0.0233
+    }
+  },
+  "round1": {
+    "ok": true,
+    "error": null,
+    "elapsed_s": 21.939,
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 393,
+      "prompt_tokens": 2966,
+      "total_tokens": 3359,
+      "prompt_tokens_details": {
+        "cached_tokens": 1005
+      }
+    },
+    "timings": {
+      "prompt_per_second": 316.67,
+      "predicted_per_second": 25.76,
+      "predicted_n": 393,
+      "prompt_n": 1961
+    },
+    "rss_mb_before": 3589.7,
+    "rss_mb_after": 4128.5,
+    "peak_rss_mb": 4128.5,
+    "raw_content": "{\"summary\":\"Continuous barometer telemetry with no dropout gap, no duplicate keys, and no non-numeric corruption; readings span 0.1916 hPa (within physical sensor noise/physical variation context but below the 0.12 hPa TRUE_PHYSICAL_EVENT escalation threshold for a discrete event verdict), consistent with continuous sensor variation.\",\"gap_handling_note\":\"No dropout gap present (connected_rows=28, missing_rows=0, has_dropout_gap=false, no gap windows); no interpolation or gap filling required.\",\"evidence\":[{\"period\":\"2026-12-09T02:35:12Z\",\"value_text\":\"1025.9340\",\"quote\":\"iphone18_baro_01,2026-12-09T02:35:12Z,barometer_hpa,1025.9340\"},{\"period\":\"2026-12-09T02:35:58Z\",\"value_text\":\"1025.7632\",\"quote\":\"iphone18_baro_01,2026-12-09T02:35:58Z,barometer_hpa,1025.7632\"},{\"period\":\"2026-12-09T02:36:06Z\",\"value_text\":\"1025.7496\",\"quote\":\"iphone18_baro_01,2026-12-09T02:36:06Z,barometer_hpa,1025.7496\"}],\"verdict\":\"NORMAL\",\"requires_human_review\":false}",
+    "reasoning_content": "",
+    "parsed_json": {
+      "summary": "Continuous barometer telemetry with no dropout gap, no duplicate keys, and no non-numeric corruption; readings span 0.1916 hPa (within physical sensor noise/physical variation context but below the 0.12 hPa TRUE_PHYSICAL_EVENT escalation threshold for a discrete event verdict), consistent with continuous sensor variation.",
+      "gap_handling_note": "No dropout gap present (connected_rows=28, missing_rows=0, has_dropout_gap=false, no gap windows); no interpolation or gap filling required.",
+      "evidence": [
+        {
+          "period": "2026-12-09T02:35:12Z",
+          "value_text": "1025.9340",
+          "quote": "iphone18_baro_01,2026-12-09T02:35:12Z,barometer_hpa,1025.9340"
+        },
+        {
+          "period": "2026-12-09T02:35:58Z",
+          "value_text": "1025.7632",
+          "quote": "iphone18_baro_01,2026-12-09T02:35:58Z,barometer_hpa,1025.7632"
+        },
+        {
+          "period": "2026-12-09T02:36:06Z",
+          "value_text": "1025.7496",
+          "quote": "iphone18_baro_01,2026-12-09T02:36:06Z,barometer_hpa,1025.7496"
+        }
+      ],
+      "verdict": "NORMAL",
+      "requires_human_review": false
+    },
+    "parse_error": null
+  },
+  "gate_round1": {
+    "gate_passed": true,
+    "fail_closed_status": "DELIVERABLE",
+    "verdict": "NORMAL",
+    "verified_evidence_count": 3,
+    "rejection_count": 0,
+    "rejections": []
+  },
+  "round2": null,
+  "gate_final": {
+    "gate_passed": true,
+    "fail_closed_status": "DELIVERABLE",
+    "verdict": "NORMAL",
+    "verified_evidence_count": 3,
+    "rejection_count": 0,
+    "rejections": []
+  },
+  "final_diagnosis": {
+    "summary": "Continuous barometer telemetry with no dropout gap, no duplicate keys, and no non-numeric corruption; readings span 0.1916 hPa (within physical sensor noise/physical variation context but below the 0.12 hPa TRUE_PHYSICAL_EVENT escalation threshold for a discrete event verdict), consistent with continuous sensor variation.",
+    "gap_handling_note": "No dropout gap present (connected_rows=28, missing_rows=0, has_dropout_gap=false, no gap windows); no interpolation or gap filling required.",
+    "evidence": [
+      {
+        "period": "2026-12-09T02:35:12Z",
+        "value_text": "1025.9340",
+        "quote": "iphone18_baro_01,2026-12-09T02:35:12Z,barometer_hpa,1025.9340"
+      },
+      {
+        "period": "2026-12-09T02:35:58Z",
+        "value_text": "1025.7632",
+        "quote": "iphone18_baro_01,2026-12-09T02:35:58Z,barometer_hpa,1025.7632"
+      },
+      {
+        "period": "2026-12-09T02:36:06Z",
+        "value_text": "1025.7496",
+        "quote": "iphone18_baro_01,2026-12-09T02:36:06Z,barometer_hpa,1025.7496"
+      }
+    ],
+    "verdict": "NORMAL",
+    "requires_human_review": false
+  }
+}

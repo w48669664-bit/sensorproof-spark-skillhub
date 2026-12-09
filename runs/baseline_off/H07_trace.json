@@ -1,0 +1,153 @@
+{
+  "case_id": "H07",
+  "mode": "baseline_off",
+  "source_type": "controlled_edge_calibrated_to_iphone18",
+  "hardware": "Calibrated to Apple iPhone18,1 barometer baseline (1025.89 hPa)",
+  "gold_verdict": "INSTRUMENT_FAULT_ESCALATE",
+  "gold_requires_human_review": true,
+  "pred_verdict": "INSTRUMENT_FAULT_ESCALATE",
+  "pred_requires_human_review": true,
+  "verdict_correct": true,
+  "human_review_correct": true,
+  "gate_passed": true,
+  "fail_closed_status": "DELIVERABLE",
+  "no_gap_fabrication": true,
+  "final_source": "round1",
+  "total_elapsed_s": 20.152,
+  "peak_rss_mb": 3613.5,
+  "skillhub_rule_ids": [
+    "DQ_DUPLICATE_KEY",
+    "DQ_MISSING_VALUE",
+    "SCHEMA_TYPE_DRIFT",
+    "STAT_ROLLING_MUTATION"
+  ],
+  "stream_summary": {
+    "entity_id": "iphone18_baro_01",
+    "metric": "barometer_hpa",
+    "total_rows": 21,
+    "connected_rows": 20,
+    "missing_rows": 1,
+    "missing_periods": [
+      "2026-12-09T03:00:09Z"
+    ],
+    "gap_windows": [
+      {
+        "start_row": 9,
+        "end_row": 9,
+        "missing_count": 1,
+        "start_period": "2026-12-09T03:00:09Z",
+        "end_period": "2026-12-09T03:00:09Z",
+        "pre_gap_median": 1025.892,
+        "post_gap_median": 1025.891,
+        "level_shift_delta": -0.001,
+        "link_statuses": [
+          "MISSING"
+        ]
+      }
+    ],
+    "has_dropout_gap": true,
+    "has_significant_gap_shift": false,
+    "level_shift_abs_threshold": 0.12,
+    "min_value": 1025.89,
+    "max_value": 1025.894,
+    "median_value": 1025.892,
+    "stdev_value": 0.00166,
+    "max_connected_step_jump": 0.004,
+    "max_jump_pair": {
+      "from_period": "2026-12-09T03:00:02Z",
+      "to_period": "2026-12-09T03:00:03Z",
+      "from_val": 1025.894,
+      "to_val": 1025.89,
+      "delta": -0.004
+    }
+  },
+  "round1": {
+    "ok": true,
+    "error": null,
+    "elapsed_s": 20.152,
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 380,
+      "prompt_tokens": 1560,
+      "total_tokens": 1940,
+      "prompt_tokens_details": {
+        "cached_tokens": 569
+      }
+    },
+    "timings": {
+      "prompt_per_second": 305.99,
+      "predicted_per_second": 22.43,
+      "predicted_n": 380,
+      "prompt_n": 991
+    },
+    "rss_mb_before": 3594.4,
+    "rss_mb_after": 3613.5,
+    "peak_rss_mb": 3613.5,
+    "raw_content": "{\"verdict\":\"INSTRUMENT_FAULT_ESCALATE\",\"requires_human_review\":true,\"summary\":\"Raw CSV contains a non-numeric corrupted packet (CRC_ERR_NAN) and a duplicate timestamp key (2026-12-09T03:00:08Z appears twice), indicating telemetry integrity fault requiring human review.\",\"evidence\":[{\"period\":\"2026-12-09T03:00:09Z\",\"value_text\":\"CRC_ERR_NAN\",\"quote\":\"iphone18_baro_01,2026-12-09T03:00:09Z,barometer_hpa,CRC_ERR_NAN\"},{\"period\":\"2026-12-09T03:00:08Z\",\"value_text\":\"1025.8900\",\"quote\":\"iphone18_baro_01,2026-12-09T03:00:08Z,barometer_hpa,1025.8900\"},{\"period\":\"2026-12-09T03:00:08Z\",\"value_text\":\"1025.8900\",\"quote\":\"iphone18_baro_01,2026-12-09T03:00:08Z,barometer_hpa,1025.8900\"}],\"gap_handling_note\":\"No dropout gap present; corrupted packet and duplicate timestamp keys are handled by escalating to INSTRUMENT_FAULT_ESCALATE with requires_human_review=true, no interpolation or invented readings applied.\"}",
+    "reasoning_content": "",
+    "parsed_json": {
+      "verdict": "INSTRUMENT_FAULT_ESCALATE",
+      "requires_human_review": true,
+      "summary": "Raw CSV contains a non-numeric corrupted packet (CRC_ERR_NAN) and a duplicate timestamp key (2026-12-09T03:00:08Z appears twice), indicating telemetry integrity fault requiring human review.",
+      "evidence": [
+        {
+          "period": "2026-12-09T03:00:09Z",
+          "value_text": "CRC_ERR_NAN",
+          "quote": "iphone18_baro_01,2026-12-09T03:00:09Z,barometer_hpa,CRC_ERR_NAN"
+        },
+        {
+          "period": "2026-12-09T03:00:08Z",
+          "value_text": "1025.8900",
+          "quote": "iphone18_baro_01,2026-12-09T03:00:08Z,barometer_hpa,1025.8900"
+        },
+        {
+          "period": "2026-12-09T03:00:08Z",
+          "value_text": "1025.8900",
+          "quote": "iphone18_baro_01,2026-12-09T03:00:08Z,barometer_hpa,1025.8900"
+        }
+      ],
+      "gap_handling_note": "No dropout gap present; corrupted packet and duplicate timestamp keys are handled by escalating to INSTRUMENT_FAULT_ESCALATE with requires_human_review=true, no interpolation or invented readings applied."
+    },
+    "parse_error": null
+  },
+  "gate_round1": {
+    "gate_passed": true,
+    "fail_closed_status": "DELIVERABLE",
+    "verdict": "INSTRUMENT_FAULT_ESCALATE",
+    "verified_evidence_count": 3,
+    "rejection_count": 0,
+    "rejections": []
+  },
+  "round2": null,
+  "gate_final": {
+    "gate_passed": true,
+    "fail_closed_status": "DELIVERABLE",
+    "verdict": "INSTRUMENT_FAULT_ESCALATE",
+    "verified_evidence_count": 3,
+    "rejection_count": 0,
+    "rejections": []
+  },
+  "final_diagnosis": {
+    "verdict": "INSTRUMENT_FAULT_ESCALATE",
+    "requires_human_review": true,
+    "summary": "Raw CSV contains a non-numeric corrupted packet (CRC_ERR_NAN) and a duplicate timestamp key (2026-12-09T03:00:08Z appears twice), indicating telemetry integrity fault requiring human review.",
+    "evidence": [
+      {
+        "period": "2026-12-09T03:00:09Z",
+        "value_text": "CRC_ERR_NAN",
+        "quote": "iphone18_baro_01,2026-12-09T03:00:09Z,barometer_hpa,CRC_ERR_NAN"
+      },
+      {
+        "period": "2026-12-09T03:00:08Z",
+        "value_text": "1025.8900",
+        "quote": "iphone18_baro_01,2026-12-09T03:00:08Z,barometer_hpa,1025.8900"
+      },
+      {
+        "period": "2026-12-09T03:00:08Z",
+        "value_text": "1025.8900",
+        "quote": "iphone18_baro_01,2026-12-09T03:00:08Z,barometer_hpa,1025.8900"
+      }
+    ],
+    "gap_handling_note": "No dropout gap present; corrupted packet and duplicate timestamp keys are handled by escalating to INSTRUMENT_FAULT_ESCALATE with requires_human_review=true, no interpolation or invented readings applied."
+  }
+}
