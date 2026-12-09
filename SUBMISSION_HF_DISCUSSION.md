@@ -80,33 +80,33 @@ All photos and screenshots below come directly from our physical **Apple iPhone1
 
 Holding the physical **Apple iPhone18,1** running `phyphox 1.3.0` showing the live barometer curve across all 4 red pause markers (`1,025.38 hPa` upstairs → `239.5s` pause walking downstairs → `1,025.91 hPa` downstairs → continuous `-0.19 hPa` lift → `26.4s` stationary pause), alongside the raw native `phyphox` barometer and 100Hz 3-axis accelerometer knock waveforms.
 
-![Step 1a: Physical Apple iPhone18,1 displaying real barometer capture](https://raw.githubusercontent.com/w48669664-bit/sensorproof-spark-skillhub/__PINNED_SHA__/demo/photos/02_physical_iphone_holding_barometer.jpg)
+![Step 1a: Physical Apple iPhone18,1 displaying real barometer capture](https://raw.githubusercontent.com/w48669664-bit/sensorproof-spark-skillhub/5bb72ed842005c7274875c345506ccd1bac8e41a/demo/photos/02_physical_iphone_holding_barometer.jpg)
 
-![Step 1b: Native phyphox barometer curve with 4 red hardware pause markers](https://raw.githubusercontent.com/w48669664-bit/sensorproof-spark-skillhub/__PINNED_SHA__/demo/photos/01_iphone_phyphox_barometer_curve.jpg)
+![Step 1b: Native phyphox barometer curve with 4 red hardware pause markers](https://raw.githubusercontent.com/w48669664-bit/sensorproof-spark-skillhub/5bb72ed842005c7274875c345506ccd1bac8e41a/demo/photos/01_iphone_phyphox_barometer_curve.jpg)
 
-![Step 1c: Native phyphox 100Hz 3-axis accelerometer capture of 3 real physical desk knocks + 14.9s pause](https://raw.githubusercontent.com/w48669664-bit/sensorproof-spark-skillhub/__PINNED_SHA__/demo/photos/03_iphone_phyphox_accel_knocks.jpg)
+![Step 1c: Native phyphox 100Hz 3-axis accelerometer capture of 3 real physical desk knocks + 14.9s pause](https://raw.githubusercontent.com/w48669664-bit/sensorproof-spark-skillhub/5bb72ed842005c7274875c345506ccd1bac8e41a/demo/photos/03_iphone_phyphox_accel_knocks.jpg)
 
 ### Step 2 — Hero Case `H04` (239.5s Pause + 1-Floor Walk Downstairs `+0.53 hPa`): Zero Fake Interpolation & Human Escalation
 
 Unlike `phyphox`'s raw orange line that visually bridges the pause gap, SensorProof shades the exact **48-tick (`239.5s`) unobserved dropout window** in crimson with zero fake interpolation. Local `Spark-X2.6-4B` (Round-1 + Round-2 self-verified) accurately flags **`GAP_PLUS_LEVEL_SHIFT_ESCALATE`**, cites verbatim CSV lines (`1025.3772` → `MISSING` → `1025.9164`), passes all 3 Fail-Closed Gates (`GATE PASS · DELIVERABLE`), and records an explicit human engineer **`ESCALATED_FIELD_INSPECTION`** sign-off.
 
-![Step 2: H04 real floor descent across 239.5s pause with shaded dropout band, yellow verbatim CSV highlight, and human escalation](https://raw.githubusercontent.com/w48669664-bit/sensorproof-spark-skillhub/__PINNED_SHA__/demo/screenshots/01_h04_hero_gap_shift_escalation.png)
+![Step 2: H04 real floor descent across 239.5s pause with shaded dropout band, yellow verbatim CSV highlight, and human escalation](https://raw.githubusercontent.com/w48669664-bit/sensorproof-spark-skillhub/5bb72ed842005c7274875c345506ccd1bac8e41a/demo/screenshots/01_h04_hero_gap_shift_escalation.png)
 
 ### Step 3 — Separating Stationary Dropout (`H03`) from Real Physical Shocks (`H05`)
 
 On **`H03`** (real `26.4s` stationary desk pause, `Δ = +0.007 hPa`), SensorProof verifies `SENSOR_DROPOUT_GAP` (confirming the sensor stopped reporting while ambient pressure stayed flat). On **`H05`** (real 100Hz accelerometer recording of 3 physical desk knocks peaking at `11.2058 m/s²`, `Missing 0/26`), SensorProof confirms `TRUE_PHYSICAL_EVENT` with verbatim peak citations.
 
-![Step 3a: H03 real 26.4s stationary barometer dropout gap with unchanged baseline](https://raw.githubusercontent.com/w48669664-bit/sensorproof-spark-skillhub/__PINNED_SHA__/demo/screenshots/02_h03_stationary_dropout_gap.png)
+![Step 3a: H03 real 26.4s stationary barometer dropout gap with unchanged baseline](https://raw.githubusercontent.com/w48669664-bit/sensorproof-spark-skillhub/5bb72ed842005c7274875c345506ccd1bac8e41a/demo/screenshots/02_h03_stationary_dropout_gap.png)
 
-![Step 3b: H05 real 100Hz accelerometer capture of 3 physical desk knocks peaking at 11.21 m/s^2](https://raw.githubusercontent.com/w48669664-bit/sensorproof-spark-skillhub/__PINNED_SHA__/demo/screenshots/03_h05_accel_desk_knocks_physical_event.png)
+![Step 3b: H05 real 100Hz accelerometer capture of 3 physical desk knocks peaking at 11.21 m/s^2](https://raw.githubusercontent.com/w48669664-bit/sensorproof-spark-skillhub/5bb72ed842005c7274875c345506ccd1bac8e41a/demo/screenshots/03_h05_accel_desk_knocks_physical_event.png)
 
 ### Step 4 — Full 10-Case Controlled Ablation Dashboard & Unmodified SkillHub Official Report
 
 Comparing `baseline_off` (`5/10` Strict E2E, missing *both* safety-critical escalations `H04`/`H09`), `skill_guided_v1` (`1/10` Gate PASS without GBNF grammar), and `hardened_v2_schema` / `hardened_v2_1_full` (**`8/10` Strict E2E**, **`10/10` Human-Review Safety**, **`10/10` Gate PASS**, **`10/10` Zero Gap Fabrication**, Peak RSS `~3.98–4.13 GB`), alongside unmodified SkillHub `dia-metric-anomaly-evidence-2026` v2.0.1 Markdown output.
 
-![Step 4a: 10-case controlled ablation dashboard on local Apple M4 Spark-X2.6-4B](https://raw.githubusercontent.com/w48669664-bit/sensorproof-spark-skillhub/__PINNED_SHA__/demo/screenshots/04_ablation_10cases_dashboard.png)
+![Step 4a: 10-case controlled ablation dashboard on local Apple M4 Spark-X2.6-4B](https://raw.githubusercontent.com/w48669664-bit/sensorproof-spark-skillhub/5bb72ed842005c7274875c345506ccd1bac8e41a/demo/screenshots/04_ablation_10cases_dashboard.png)
 
-![Step 4b: Unmodified SkillHub dia-metric-anomaly-evidence-2026 v2.0.1 Markdown report for H04](https://raw.githubusercontent.com/w48669664-bit/sensorproof-spark-skillhub/__PINNED_SHA__/demo/screenshots/05_unmodified_skillhub_report.png)
+![Step 4b: Unmodified SkillHub dia-metric-anomaly-evidence-2026 v2.0.1 Markdown report for H04](https://raw.githubusercontent.com/w48669664-bit/sensorproof-spark-skillhub/5bb72ed842005c7274875c345506ccd1bac8e41a/demo/screenshots/05_unmodified_skillhub_report.png)
 
 ---
 
