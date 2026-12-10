@@ -67,6 +67,14 @@ sensorproof-spark-skillhub/
 └── tests/test_deterministic.py                # 11 offline deterministic unit tests
 ```
 
+## Related Work & Live Cloud MCPs (Apify Store)
+
+- **HER Hack-Astron #8 Global Champion (`1/27`)**: [`crossfoot-spark-skillhub`](https://github.com/w48669664-bit/crossfoot-spark-skillhub) — On-device financial statement cross-footing (`94.97%` exact-yuan match, `10/10` verdict accuracy).
+- **Live Cloud MCP Servers on Apify Store ([`tangible_flatfish`](https://apify.com/tangible_flatfish))**:
+  - [**CrossFoot Audit MCP**](https://apify.com/tangible_flatfish/crossfoot-audit-mcp) — Pay-per-Event Standby HTTP MCP (`https://tangible-flatfish--crossfoot-audit-mcp.apify.actor`) for deterministic financial cross-footing & provenance gating.
+  - [**Internet Archive & Wayback Machine Intelligence MCP**](https://apify.com/tangible_flatfish/internet-archive-mcp-actor) — Pay-per-Event Wayback CDX timeline & historical webpage diff MCP.
+- **Reusable Workflow & Preflight Auditor**: [`bounty-hunter-skill`](https://github.com/w48669664-bit/bounty-hunter-skill) · **Author Portfolio**: [Peilin Xie](https://w48669664-bit.github.io/peilin-portfolio/)
+
 ## License
 
 MIT License © 2026 [Sheffett (`@w48669664-bit`)](https://github.com/w48669664-bit)
